@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://karim-5.github.io/quran-gate/sitemap.xml

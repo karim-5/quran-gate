@@ -1,0 +1,28 @@
+{
+  "name": "بوابة القرآن الكريم المتكاملة",
+  "short_name": "القرآن الكريم",
+  "description": "تصفح القرآن الكريم، استمع لكبار القراء، وتابع الأذكار والأدعية",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#111827",
+  "theme_color": "#d4af37",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-192x192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "icon-512x512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ]
+}

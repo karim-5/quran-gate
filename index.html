@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-DTX2HX2FWW"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-DTX2HX2FWW');
+    </script>
+    <meta name="google-site-verification" content="w6Io_u9Nvdj6e6OWF_KwE6A3JHj7ptb_-_NteMMMge8" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Canonical Link -->
+    <link rel="canonical" href="https://karim-5.github.io/quran-gate/">
+
+    <meta name="theme-color" content="#1a2a20">
+    <meta name="description" content="موقع القرآن الكريم المتكامل - تلاوات، أذكار، أدعية، مواقيت الصلاة، اتجاه القبلة، والسبحة الإلكترونية بتصميم إسلامي فخم وعصري.">
+    <meta name="keywords" content="قرآن كريم, قران, القرآن الكريم, المصحف الشريف, استماع قرآن, تلاوات خاشعة, أذكار الصباح والمساء, حصن المسلم, سبحة إلكترونية, مواقيت الصلاة, اتجاه القبلة, ابتهالات النقشبندي, نصر الدين طوبار, قرآن كريم بدون إعلانات, استماع للقرآن اون لاين, القران الكريم كامل, قرأن كريم, quran, quran kareem, quran-gate">
+    <meta name="author" content="مطور قرآن كريم محترف">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://karim-5.github.io/quran-gate/">
+    <meta property="og:title" content="بوابة القرآن الكريم والعلوم الإسلامية المتكاملة">
+    <meta property="og:description" content="تصفح القرآن الكريم، استمع لكبار القراء، تابع مواقيت الصلاة والقبلة، واقرأ الأذكار والأدعية اليومية بتصميم إسلامي فخم.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&q=80&w=600">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="بوابة القرآن الكريم والعلوم الإسلامية المتكاملة">
+    <meta property="twitter:description" content="تصفح القرآن الكريم، استمع لكبار القراء، تابع مواقيت الصلاة والقبلة، واقرأ الأذكار والأدعية اليومية بتصميم إسلامي فخم.">
+
+    <title>بوابة القرآن الكريم المتكاملة</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "بوابة القرآن الكريم المتكاملة",
+      "url": "https://karim-5.github.io/quran-gate/",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://karim-5.github.io/quran-gate/?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+    
+
+
+    <!-- PWA & Branding -->
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body class="dark-theme">
+    <!-- Splash Screen overlay -->
+    <div id="appSplashScreen" class="app-splash-screen">
+        <div class="splash-content">
+            <div class="splash-logo">
+                <svg viewBox="0 0 24 24" class="splash-logo-svg" width="96" height="96" stroke="var(--gold-color)" stroke-width="1.5" fill="none">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    <polygon points="12 4 13 6 15 6 13.5 7.5 14 9.5 12 8.5 10 9.5 10.5 7.5 9 6 11 6" fill="var(--gold-color)" stroke="none"></polygon>
+                </svg>
+            </div>
+            <h1 class="splash-title">بوابة القرآن الكريم</h1>
+            <p class="splash-subtitle">القرآن الكريم والعلوم الإسلامية</p>
+            <div class="splash-loader">
+                <div class="loader-line"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- App Layout Container -->
+    <div class="app-container">
+        <!-- Floating UI Buttons -->
+        <button class="menu-toggle-btn floating-menu-btn" id="menuToggleBtn" aria-label="فتح القائمة الجانبية">
+            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+        
+        <!-- Sidebar Navigation -->
+        <aside class="app-sidebar" id="appSidebar">
+            <div class="sidebar-header">
+                <a href="#home" class="sidebar-logo" data-page-target="home" style="text-decoration: none; color: inherit;">
+                    <svg viewBox="0 0 24 24" class="logo-svg" width="32" height="32" stroke="var(--gold-color)" stroke-width="2" fill="none">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        <polygon points="12 4 13 6 15 6 13.5 7.5 14 9.5 12 8.5 10 9.5 10.5 7.5 9 6 11 6" fill="var(--gold-color)" stroke="none"></polygon>
+                    </svg>
+                    <span>القرآن الكريم</span>
+                </a>
+                <button class="close-sidebar-btn" id="closeSidebarBtn" aria-label="إغلاق القائمة">
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            
+            <nav class="sidebar-nav">
+
+
+                <a href="#recitations" class="nav-item" data-page-target="recitations">
+                    <svg viewBox="0 0 24 24" class="nav-icon"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+                    <span>تلاوات واستماع</span>
+                </a>
+                <a href="#adhkar" class="nav-item" data-page-target="adhkar">
+                    <svg viewBox="0 0 24 24" class="nav-icon"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    <span>الأذكار اليومية</span>
+                </a>
+
+                <a href="#ibtehalat" class="nav-item" data-page-target="ibtehalat">
+                    <svg viewBox="0 0 24 24" class="nav-icon"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+                    <span>ابتهالات وتواشيح</span>
+                </a>
+                <a href="#tasbih" class="nav-item" data-page-target="tasbih">
+                    <svg viewBox="0 0 24 24" class="nav-icon"><circle cx="12" cy="12" r="9"></circle><path d="M12 2v20 M17 5H7 M19 9H5 M20 14H4 M19 18H5"></path></svg>
+                    <span>التسبيح الإلكتروني</span>
+                </a>
+
+
+            </nav>
+            <div class="sidebar-footer">
+                <span class="version-label">الإصدار 1.1.0 (جاهز للإنتاج)</span>
+            </div>
+        </aside>
+
+        <!-- Main Screen Area -->
+        <main class="app-main-panel">
+            
+            <!-- Sticky Top Header -->
+            <header class="app-header" style="display: none !important;">
+                <div class="header-left">
+                    <div class="header-search-wrapper">
+                        <svg viewBox="0 0 24 24" class="search-icon"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        <input type="text" id="globalSearchInput" class="header-search-input" placeholder="ابحث عن سورة، آية، ذكر، أو دعاء مأثور...">
+                        <div id="searchSuggestions" class="search-suggestions hidden"></div>
+                    </div>
+                </div>
+                
+                <div class="header-right">
+                    <div class="header-widget clock-widget">
+                        <span id="headerClock">00:00:00</span>
+                        <span id="headerHijri" class="header-date-label">-- --- ---</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Container (Dynamic SPA Switching) -->
+            <div class="page-content-wrapper" id="pageContentWrapper">
+                
+                <!-- 1. HOME PAGE -->
+                <section id="page-home" class="page-section active">
+                    <div class="hero-container">
+                        <div class="hero-decoration"></div>
+                        <div class="hero-content">
+                            <h1 class="hero-title">بوابة القرآن الكريم والإيمان</h1>
+                            <p class="hero-subtitle">زاد المسلم اليومي وتلاوة آيات الذكر الحكيم</p>
+                            <div class="daily-ayah-card" id="dailyAyahCard">
+
+                                <div class="ayah-text Amiri" id="dailyAyahText"></div>
+                                <div class="ayah-meta" id="dailyAyahMeta"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+
+                    <!-- Tabs for switching between Surahs list and Full Quran Search -->
+                    <div class="quran-tabs-container">
+                        <button class="quran-tab-btn active" id="btnTabSurahs">
+                            <span>سور القرآن (الفهرس)</span>
+                        </button>
+                        <button class="quran-tab-btn" id="btnTabQuranSearch">
+                            <span>البحث الشامل في الآيات</span>
+                        </button>
+                    </div>
+
+                    <!-- Tab Content 1: Surahs Index Grid -->
+                    <div id="surahsIndexContainer" class="quran-tab-content">
+                        <div class="quran-search-bar-container" style="display: flex; justify-content: center;">
+                            <input type="text" id="quranSearchInput" class="quran-search-input" placeholder="ابحث باسم السورة (مثال: الكهف أو Al-Kahf)..." style="max-width: 400px; text-align: center; border-radius: 20px;">
+                        </div>
+                        <div class="surahs-grid-container" id="surahsGridContainer">
+                            <div class="card-loader-large"></div>
+                        </div>
+                    </div>
+
+                    <!-- Tab Content 2: Full Quran Search -->
+                    <div id="quranSearchContainer" class="quran-tab-content hidden">
+                        <div class="quran-search-bar-container" style="display: flex; flex-direction: column; align-items: center; gap: 12px; position: relative;">
+                            <div class="search-input-wrapper" style="position: relative; width: 100%; max-width: 600px;">
+                                <input type="text" id="fullQuranSearchInput" class="quran-search-input" placeholder="ابحث في آيات القرآن الكريم (مثال: الرحمن، جنة، اهدنا الصراط)..." style="width: 100%; border-radius: 20px; padding: 12px 24px 12px 48px; text-align: center;">
+                                <div id="fullSearchClearBtn" class="clear-search-btn hidden" style="position: absolute; left: 16px; top: 50%; transform: translateY(-50%); cursor: pointer; color: var(--text-secondary); font-size: 1.4rem; padding: 4px;">&times;</div>
+                            </div>
+                            <div id="fullQuranSearchSuggestions" class="search-suggestions hidden"></div>
+                        </div>
+
+                        <!-- Results stats -->
+                        <div id="searchStatsContainer" class="search-stats-container hidden" style="margin-top: 16px; display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 0 12px;">
+                            <span id="searchResultsCount" style="color: var(--gold-color); font-weight: bold; font-size: 1.05rem;"></span>
+                        </div>
+
+                        <!-- Loading State -->
+                        <div id="searchLoadingSpinner" class="hidden" style="margin: 40px auto; text-align: center;">
+                            <div class="card-loader"></div>
+                            <p style="color: var(--text-secondary); margin-top: 12px; font-size: 0.9rem;">جاري جلب وفهرسة آيات القرآن الكريم للبحث السريع...</p>
+                        </div>
+
+                        <!-- Search results container -->
+                        <div id="searchResultsList" class="search-results-list"></div>
+                    </div>
+
+                </section>
+
+                <!-- 3. QURAN READER PAGE (Details) -->
+                <section id="page-quran-reader" class="page-section">
+                    <div class="reader-navigation-bar">
+                        
+                        <!-- Right Side Group (Back, Prev, Next) -->
+                        <div class="reader-nav-right-group">
+                            <button class="btn btn-secondary back-btn" id="backToQuranBtn" style="width: 100%;">
+                                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                                <span>السور</span>
+                            </button>
+                            <button class="btn btn-secondary" id="readerPrevSurahBtn" title="السورة السابقة" style="width: 100%;">السورة السابقة</button>
+                            <button class="btn btn-secondary" id="readerNextSurahBtn" title="السورة التالية" style="width: 100%;">السورة التالية</button>
+                        </div>
+                        
+                        <!-- Center Surah Title -->
+                        <div class="reader-title-container">
+                            <h2 id="readerSurahTitle" class="Amiri" style="margin: 0; text-align: center;">سورة البقرة</h2>
+                        </div>
+                        
+                        <!-- Left Side Group (Reciter, Reading Mode) -->
+                        <div class="reader-nav-left-group">
+                            <div class="interactive-audio-controls" id="interactiveAudioControls" style="width: 100%;">
+                                <select id="interactiveReciterSelect" class="reciter-dropdown" style="width: 100%;">
+                                    <option value="ar.abdulsamad">عبد الباسط عبد الصمد</option>
+                                    <option value="ar.minshawimujawwad">محمد صديق المنشاوي</option>
+                                    <option value="ar.husarymujawwad">محمود خليل الحصري</option>
+                                    <option value="ar.tablawi">محمد محمود الطبلاوي</option>
+                                    <option value="ar.banna">محمود علي البنا</option>
+                                </select>
+                            </div>
+                            <div class="reader-modes-toggle" style="width: 100%;">
+                                <button class="btn btn-gold" id="toggleModeBtn" style="width: 100%;">الانتقال للقراءة التفاعلية</button>
+                            </div>
+                        </div>
+
+                    </div>
+                    
+                    <div class="reader-meta-container">
+                        <span id="readerSurahMeta">مكية - 286 آية</span>
+                    </div>
+                    
+                    <!-- Surah Content Container -->
+                    <div class="surah-reading-container page-layout Amiri" id="surahReadingContainer">
+                        <div class="basmalah-section Amiri" id="basmalahSection">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+                        <div class="ayahs-wrapper" id="ayahsWrapper">
+                            <!-- Ayahs are injected here -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. RECITATIONS / AUDIO PAGE -->
+                <section id="page-recitations" class="page-section">
+                    <div class="section-header-banner">
+                        <h2>الاستماع والتلاوات الكريمة</h2>
+                        <p>استمع إلى تلاوات المصحف الشريف كاملة بأصوات كبار القراء المعتمدين والمفحوصين</p>
+                    </div>
+
+                    <div class="recitations-container">
+                        <!-- Reciters selection -->
+                        <div class="reciters-sidebar">
+                            <h3 class="panel-sub-title">اختر القارئ</h3>
+                            <div class="reciters-list" id="recitersList">
+                                <!-- Injected reciters list -->
+                            </div>
+                        </div>
+
+                        <!-- Surahs listing for audio -->
+                        <div class="audio-surahs-main">
+                            <div class="audio-search-wrapper">
+                                <input type="text" id="audioSurahSearch" placeholder="ابحث عن السورة للاستماع...">
+                            </div>
+                            <div class="audio-surahs-grid" id="audioSurahsGrid">
+                                <!-- Injected audio cards -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+
+
+
+
+                <!-- 7. ADHKAR PAGE -->
+                <section id="page-adhkar" class="page-section">
+                    <div class="section-header-banner">
+                        <h2>الأذكار اليومية</h2>
+                        <p>حصن المسلم اليومي من أذكار الصباح والمساء والصلوات مع ميزة التعداد التفاعلي</p>
+                    </div>
+
+                    <!-- Audio Player for Adhkar Al-Afasy -->
+                    <div class="adhkar-audio-player-card" style="margin-bottom: 24px; background: linear-gradient(135deg, var(--bg-secondary), var(--bg-tertiary)); border: 1px solid var(--border-color); border-radius: var(--border-radius); padding: 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+                        <div style="display: flex; align-items: center; gap: 16px;">
+                            <div class="play-adhkar-audio-btn-wrapper">
+                                <button class="btn-icon" id="btnPlayAdhkarAlafasy" style="background-color: var(--gold-color); color: var(--bg-primary); width: 50px; height: 50px; border: none; font-size: 1.5rem; display: flex; align-items: center; justify-content: center; border-radius: 50%; cursor: pointer; transition: transform 0.2s ease;">
+                                    <!-- Play Icon -->
+                                    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" id="playAdhkarIcon"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                                    <!-- Pause Icon (hidden initially) -->
+                                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" class="hidden" id="pauseAdhkarIcon"><line x1="18" y1="4" x2="18" y2="20"></line><line x1="6" y1="4" x2="6" y2="20"></line></svg>
+                                </button>
+                            </div>
+                            <div>
+                                <h3 style="color: var(--gold-color); margin: 0 0 4px 0; font-size: 1.15rem;">أذكار الصباح والمساء بصوت مشاري العفاسي</h3>
+                                <p style="color: var(--text-secondary); margin: 0; font-size: 0.85rem;">استمع إلى أذكار الصباح والمساء كاملة بصوت الشيخ مشاري راشد العفاسي</p>
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 10px;">
+                            <button class="btn btn-secondary" id="btnPlayAdhkarSabah" style="border-radius: 20px; padding: 8px 16px; font-size: 0.85rem; font-weight: bold; display: flex; align-items: center; gap: 6px;">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                                <span>أذكار الصباح (صوت)</span>
+                            </button>
+                            <button class="btn btn-secondary" id="btnPlayAdhkarMasae" style="border-radius: 20px; padding: 8px 16px; font-size: 0.85rem; font-weight: bold; display: flex; align-items: center; gap: 6px;">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                                <span>أذكار المساء (صوت)</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Category Tab Bar -->
+                    <div class="adhkar-tabs" id="adhkarCategories">
+                        <button class="adhkar-tab active" data-adhkar-cat="morning">أذكار الصباح</button>
+                        <button class="adhkar-tab" data-adhkar-cat="evening">أذكار المساء</button>
+                        <button class="adhkar-tab" data-adhkar-cat="sleep">أذكار النوم</button>
+                        <button class="adhkar-tab" data-adhkar-cat="wakeup">أذكار الاستيقاظ</button>
+                        <button class="adhkar-tab" data-adhkar-cat="prayer">أذكار الصلاة</button>
+                        <button class="adhkar-tab" data-adhkar-cat="food">أذكار الطعام</button>
+                    </div>
+
+                    <!-- Adhkar list content -->
+                    <div class="adhkar-cards-container" id="adhkarCardsContainer">
+                        <!-- Cards injected -->
+                    </div>
+                </section>
+
+
+
+                <!-- 9. IBTEHALAT PAGE -->
+                <section id="page-ibtehalat" class="page-section">
+                    <div class="section-header-banner">
+                        <h2>الابتهالات والتواشيح الإسلامية</h2>
+                        <p>أروع ما أنشد عباقرة الإنشاد الديني الشيخ سيد النقشبندي والشيخ نصر الدين طوبار من روابط مباشرة مفحوصة</p>
+                    </div>
+
+                    <div class="ibtehalat-container">
+                        <div class="ibtehalat-grid" id="ibtehalatGrid">
+                            <!-- Injected ibtehalat cards -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 10. TASBIH PAGE -->
+                <section id="page-tasbih" class="page-section">
+                    <div class="section-header-banner">
+                        <h2>التسبيح الإلكتروني (السبحة)</h2>
+                        <p>اذكر ربك ليطمئن قلبك، سبحة تفاعلية متطورة لحساب وتخزين تسبيحاتك اليومية</p>
+                    </div>
+
+                    <div class="tasbih-card">
+                        <div class="tasbih-settings">
+                            <label for="tasbihDhikrSelector">اختر الذكر المفضل:</label>
+                            <select id="tasbihDhikrSelector" class="form-control">
+                                <option value="سبحان الله">سبحان الله</option>
+                                <option value="الحمد لله">الحمد لله</option>
+                                <option value="الله أكبر">الله أكبر</option>
+                                <option value="لا إله إلا الله">لا إله إلا الله</option>
+                                <option value="أستغفر الله العظيم">أستغفر الله العظيم</option>
+                                <option value="اللهم صل وسلم على نبينا محمد">اللهم صل وسلم على نبينا محمد</option>
+                                <option value="لا حول ولا قوة إلا بالله">لا حول ولا قوة إلا بالله</option>
+                            </select>
+                            
+                            <div class="tasbih-options-toggles">
+                                <label class="checkbox-container">
+                                    <input type="checkbox" id="tasbihSoundToggle" checked>
+                                    <span class="checkmark"></span> صوت النقر
+                                </label>
+                                <label class="checkbox-container">
+                                    <input type="checkbox" id="tasbihVibeToggle" checked>
+                                    <span class="checkmark"></span> اهتزاز
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Big Circular counter area -->
+                        <div class="tasbih-counter-area">
+                            <div class="tasbih-ring" id="tasbihClickArea">
+                                <svg class="tasbih-svg-progress" viewBox="0 0 100 100">
+                                    <circle cx="50" cy="50" r="45" class="progress-bg"></circle>
+                                    <circle cx="50" cy="50" r="45" class="progress-bar" id="tasbihProgressBar" stroke-dasharray="283" stroke-dashoffset="283"></circle>
+                                </svg>
+                                <div class="tasbih-numbers">
+                                    <span class="tasbih-target">الهدف: 33</span>
+                                    <h1 class="tasbih-count" id="tasbihCurrentCount">0</h1>
+                                    <span class="tasbih-hint">انقر للتسبيح</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Buttons reset / add -->
+                        <div class="tasbih-footer-stats">
+                            <div class="t-stat">
+                                <span class="stat-lbl">إجمالي التسبيحات اليوم:</span>
+                                <strong id="tasbihTotalToday">0</strong>
+                            </div>
+                            <div class="t-stat-actions">
+                                <button class="btn btn-secondary" id="btnResetTasbih">تصفير العداد</button>
+                                <button class="btn btn-gold" id="btnChangeTarget">تغيير الهدف</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+
+
+            </div>
+
+            <!-- Global Footer / Sticky Player -->
+            <footer class="app-audio-player-bar hidden" id="globalAudioPlayerBar">
+                <!-- Minimize Button for Mobile Expanded Player -->
+                <button class="minimize-player-btn hidden" id="minimizePlayerBtn" title="تصغير المشغل">
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+                <div class="player-left-info">
+                    <div class="sound-wave-indicator" id="soundWaveIndicator">
+                        <span class="bar bar-1"></span>
+                        <span class="bar bar-2"></span>
+                        <span class="bar bar-3"></span>
+                        <span class="bar bar-4"></span>
+                    </div>
+                    <div class="player-track-meta">
+                        <span class="player-track-name" id="playerSurahName">سورة الفاتحة</span>
+                        <span class="player-track-reciter" id="playerReciterName">القارئ: عبد الباسط عبد الصمد</span>
+                    </div>
+
+                    <!-- Volume Control (Swapped to Left side) -->
+                    <button class="player-btn mute-btn" id="playerMuteBtn" title="كتم الصوت">
+                        <svg viewBox="0 0 24 24" class="vol-icon" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+                    </button>
+                    <div class="volume-slider-wrapper">
+                        <input type="range" id="playerVolumeSlider" class="player-volume-slider" min="0" max="1" step="0.05" value="0.8">
+                    </div>
+                </div>
+
+                <div class="player-center-controls">
+                    <div class="control-buttons">
+                        <button class="player-btn prev-btn" id="playerPrevBtn" title="السورة السابقة">
+                            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><polygon points="19 20 9 12 19 4 19 20"></polygon><line x1="5" y1="19" x2="5" y2="5"></line></svg>
+                        </button>
+                        <button class="player-btn play-pause-btn active-play" id="playerPlayPauseBtn" title="تشغيل / إيقاف">
+                            <!-- Play SVG -->
+                            <svg viewBox="0 0 24 24" class="play-icon hidden" width="24" height="24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                            <!-- Pause SVG -->
+                            <svg viewBox="0 0 24 24" class="pause-icon" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><line x1="18" y1="4" x2="18" y2="20"></line><line x1="6" y1="4" x2="6" y2="20"></line></svg>
+                        </button>
+                        <button class="player-btn next-btn" id="playerNextBtn" title="السورة التالية">
+                            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19"></line></svg>
+                        </button>
+                    </div>
+
+                    <!-- Progress bar row -->
+                    <div class="player-progress-wrapper">
+                        <span class="time-label current-time" id="playerCurrentTime">00:00</span>
+                        <div class="player-timeline" id="playerTimeline">
+                            <div class="player-progress-fill" id="playerProgressFill" style="width: 0%;"></div>
+                        </div>
+                        <span class="time-label duration-time" id="playerDurationTime">00:00</span>
+                    </div>
+                </div>
+
+                <div class="player-right-volume">
+                    <!-- Expand Button (Chevron Up) -->
+                    <button class="player-btn expand-player-btn" id="expandPlayerBtn" title="توسيع المشغل (Apple Music)">
+                        <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="18 15 12 9 6 15"></polyline>
+                        </svg>
+                    </button>
+
+                    <button class="player-btn close-player-btn" id="closePlayerBarBtn" title="إغلاق المشغل">
+                        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                    </button>
+                </div>
+            </footer >
+            
+            <!-- Bottom Navigation Bar for Mobile -->
+            <div class="bottom-nav-bar" id="mobileBottomNav">
+                <a href="#home" class="nav-item active" data-page-target="home">
+                    <svg viewBox="0 0 24 24" class="nav-icon"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                    <span>الرئيسية</span>
+                </a>
+                <a href="#recitations" class="nav-item" data-page-target="recitations">
+                    <svg viewBox="0 0 24 24" class="nav-icon"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+                    <span>التلاوات</span>
+                </a>
+                <a href="#adhkar" class="nav-item" data-page-target="adhkar">
+                    <svg viewBox="0 0 24 24" class="nav-icon"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    <span>الأذكار</span>
+                </a>
+                <a href="#tasbih" class="nav-item" data-page-target="tasbih">
+                    <svg viewBox="0 0 24 24" class="nav-icon"><circle cx="12" cy="12" r="9"></circle><path d="M12 2v20 M17 5H7 M19 9H5 M20 14H4 M19 18H5"></path></svg>
+                    <span>السبحة</span>
+                </a>
+                <a href="#ibtehalat" class="nav-item" data-page-target="ibtehalat">
+                    <svg viewBox="0 0 24 24" class="nav-icon"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+                    <span>الابتهالات</span>
+                </a>
+            </div>
+            
+        </main>
+        
+    </div>
+
+    <!-- Background overlay for mobile sidebar -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Dynamic Toast Notification Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Apple Music Style Fullscreen Player Overlay -->
+    <div id="appleMusicPlayer" class="amp-overlay hidden">
+        <!-- Close Button -->
+        <button class="amp-close-btn" id="ampCloseBtn" title="إغلاق المشغل">
+            <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+        </button>
+
+        <div class="amp-content">
+            <!-- Centered Cover Art -->
+            <div class="amp-cover-art">
+                <div class="amp-art-inner">
+                    <!-- Beautiful Islamic Calligraphy / Geometric Pattern -->
+                    <svg viewBox="0 0 200 200" class="amp-art-svg">
+                        <defs>
+                            <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#f3e5ab" />
+                                <stop offset="50%" stop-color="#d4af37" />
+                                <stop offset="100%" stop-color="#aa7c11" />
+                            </linearGradient>
+                        </defs>
+                        <!-- Background decoration -->
+                        <rect x="10" y="10" width="180" height="180" rx="20" fill="none" stroke="url(#goldGradient)" stroke-width="2" opacity="0.4"/>
+                        <rect x="15" y="15" width="170" height="170" rx="15" fill="none" stroke="url(#goldGradient)" stroke-width="1" stroke-dasharray="4,4" opacity="0.3"/>
+                        
+                        <!-- Islamic Star / Arabesque center -->
+                        <g transform="translate(100,100)">
+                            <path d="M 0 -45 L 13 -13 L 45 0 L 13 13 L 0 45 L -13 13 L -45 0 L -13 -13 Z" fill="url(#goldGradient)" opacity="0.8"/>
+                            <path d="M 0 -45 L 13 -13 L 45 0 L 13 13 L 0 45 L -13 13 L -45 0 L -13 -13 Z" fill="none" stroke="#fff" stroke-width="1" transform="rotate(45)" opacity="0.5"/>
+                            <circle cx="0" cy="0" r="22" fill="#14211a" stroke="url(#goldGradient)" stroke-width="2"/>
+                            <!-- Calligraphy crescent or symbol -->
+                            <path d="M -8 -8 A 12 12 0 1 0 10 6 A 9 9 0 1 1 -8 -8" fill="url(#goldGradient)"/>
+                        </g>
+                        <!-- Surah Title Text Inside Cover Art -->
+                        <text x="100" y="165" text-anchor="middle" id="ampCoverTitle" fill="url(#goldGradient)" font-family="var(--font-quran), 'Amiri', 'Traditional Arabic', serif" font-size="14" font-weight="bold" opacity="0.95">سورة الفاتحة</text>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Track Metadata -->
+            <div class="amp-metadata">
+                <div class="amp-meta-text">
+                    <h2 class="amp-track-name" id="ampTrackName">سورة الفاتحة</h2>
+                    <p class="amp-artist-name" id="ampArtistName">القارئ: عبد الباسط عبد الصمد</p>
+                </div>
+
+            </div>
+
+            <!-- Progress Bar / Timeline -->
+            <div class="amp-timeline-container">
+                <div class="amp-timeline-wrapper" id="ampTimeline">
+                    <div class="amp-timeline-fill" id="ampTimelineFill" style="width: 0%;"></div>
+                </div>
+                <div class="amp-time-labels">
+                    <span class="amp-time" id="ampTimeCurrent">00:00</span>
+                    <span class="amp-time" id="ampTimeDuration">00:00</span>
+                </div>
+            </div>
+
+            <!-- Playback Controls -->
+            <div class="amp-controls">
+                <button class="amp-ctrl-btn secondary-btn shuffle-btn" id="ampShuffleBtn" title="تشغيل عشوائي">
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line><line x1="4" y1="4" x2="9" y2="9"></line></svg>
+                </button>
+                
+                <button class="amp-ctrl-btn prev-btn" id="ampPrevBtn" title="السابق">
+                    <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><polygon points="19 20 9 12 19 4 19 20"></polygon><line x1="5" y1="19" x2="5" y2="5" stroke="currentColor" stroke-width="2"></line></svg>
+                </button>
+                
+                <button class="amp-ctrl-btn play-pause-btn" id="ampPlayPauseBtn" title="تشغيل / إيقاف">
+                    <!-- Play SVG -->
+                    <svg viewBox="0 0 24 24" class="play-icon" width="36" height="36" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+                    <!-- Pause SVG -->
+                    <svg viewBox="0 0 24 24" class="pause-icon hidden" width="36" height="36" fill="currentColor"><rect x="5" y="4" width="4" height="16"></rect><rect x="15" y="4" width="4" height="16"></rect></svg>
+                </button>
+                
+                <button class="amp-ctrl-btn next-btn" id="ampNextBtn" title="التالي">
+                    <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19" stroke="currentColor" stroke-width="2"></line></svg>
+                </button>
+                
+                <button class="amp-ctrl-btn secondary-btn repeat-btn" id="ampRepeatBtn" title="تكرار">
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
+                </button>
+            </div>
+
+            <!-- Volume Slider -->
+            <div class="amp-volume-container">
+                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon></svg>
+                <div class="amp-vol-slider-wrapper">
+                    <input type="range" id="ampVolumeSlider" class="amp-volume-slider" min="0" max="1" step="0.05" value="0.8">
+                </div>
+                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+            </div>
+
+            <!-- Sleep Timer Wrapper (Moved inside Apple Music overlay) -->
+            <div class="sleep-timer-wrapper" id="sleepTimerWrapper">
+                <button class="player-btn sleep-btn" id="playerSleepBtn" title="مؤقت النوم">
+                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    <span class="sleep-btn-text">مؤقت النوم</span>
+                    <span class="sleep-timer-badge hidden" id="sleepTimerBadge"></span>
+                </button>
+                <div class="sleep-timer-menu hidden" id="sleepTimerMenu">
+                    <div class="sleep-timer-title">إيقاف بعد:</div>
+                    <button class="sleep-menu-item active" data-minutes="0">إيقاف المؤقت</button>
+                    <button class="sleep-menu-item" data-minutes="10">10 دقائق</button>
+                    <button class="sleep-menu-item" data-minutes="15">15 دقيقة</button>
+                    <button class="sleep-menu-item" data-minutes="30">30 دقيقة</button>
+                    <button class="sleep-menu-item" data-minutes="45">45 دقيقة</button>
+                    <button class="sleep-menu-item" data-minutes="60">60 دقيقة0</button>
+                    <button class="sleep-menu-item" data-minutes="end">نهاية المقطع</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden audio element for stream play -->
+    <audio id="globalHtmlAudio" preload="auto"></audio>
+
+    <!-- Unregister Service Worker & Clear Cache Storage -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.getRegistrations().then(registrations => {
+                for (let registration of registrations) {
+                    registration.unregister();
+                }
+            });
+        }
+        if ('caches' in window) {
+            caches.keys().then(names => {
+                for (let name of names) {
+                    caches.delete(name);
+                }
+            });
+        }
+    </script>
+    <!-- App Logic -->
+    <script src="app.js"></script>
+</body>
+</html>

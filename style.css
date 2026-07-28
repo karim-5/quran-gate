@@ -1,0 +1,4629 @@
+/* ==========================================================================
+   CSS Core & Themes Design - Quran Portal (Clean Version)
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap');
+
+@font-face {
+    font-family: 'KFGQPC Uthmanic Script HAFS';
+    src: url('https://cdn.alquran.cloud/public/fonts/KFGQPC_Uthmanic_Script_HAFS_Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    /* Color Palette - Default Dark Mode (Olive Green) */
+    --bg-primary: #141f17;
+    --bg-secondary: #1a2a20;
+    --bg-tertiary: #22372a;
+    
+    --text-primary: #f5f5f3;
+    --text-secondary: #a0c0a6;
+    
+    --gold-color: #d4af37;
+    --gold-hover: #c5a028;
+    --gold-rgb: 212, 175, 55;
+    
+    --accent-color: #2e8b57; /* Sea Green */
+    --accent-rgb: 46, 139, 87;
+    
+    --border-color: #2a4032;
+    --card-bg: rgba(26, 42, 32, 0.75);
+    
+    --glass-bg: rgba(34, 55, 42, 0.45);
+    --glass-border: rgba(212, 175, 55, 0.15);
+    --shadow-color: rgba(0, 0, 0, 0.45);
+    
+    --font-ui: 'Tajawal', sans-serif;
+    --font-quran: 'KFGQPC Uthmanic Script HAFS', 'Amiri Quran', serif;
+    
+    --transition-speed: 0.3s;
+    --border-radius: 12px;
+}
+
+/* Light Theme Variables (Pure White Mode) */
+body.light-theme {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8f9fa;
+    --bg-tertiary: #f1f3f5;
+    
+    --text-primary: #1a1a1a;
+    --text-secondary: #666666;
+    
+    --gold-color: #b8860b;
+    --gold-hover: #996515;
+    --gold-rgb: 184, 134, 11;
+    
+    --accent-color: #20b2aa; 
+    --accent-rgb: 32, 178, 170;
+    
+    --border-color: #dcdcdc;
+    --card-bg: #ffffff;
+    
+    --glass-bg: rgba(255, 255, 255, 0.85);
+    --glass-border: rgba(184, 134, 11, 0.25);
+    --shadow-color: rgba(0, 0, 0, 0.1);
+}
+
+/* Global Reset & Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent !important;
+}
+
+/* Micro-interaction active state for native-like touch feedback */
+.btn:active,
+button:active,
+.nav-item:active,
+.adhkar-tab:active,
+.dua-tab:active,
+.tasbih-ring:active,
+.audio-surah-card:active,
+.reciter-card:active,
+.surah-card:active,
+.ibtehalat-card:active,
+.quick-action-link:active,
+.player-btn:active {
+    transform: scale(0.96) !important;
+    opacity: 0.92 !important;
+    transition: transform 0.1s ease, opacity 0.1s ease !important;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    direction: rtl;
+    text-align: right;
+    min-height: 100vh;
+    overflow-x: hidden;
+    transition: background-color var(--transition-speed), color var(--transition-speed);
+}
+
+/* Custom Scrollbar Styles */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-button {
+    display: none;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--gold-color);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--gold-hover);
+}
+
+/* App Containers Layout */
+.app-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    position: relative;
+}
+
+/* Sidebar Drawer Style */
+.app-sidebar {
+    width: 100%;
+    background-color: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: row;
+    height: 70px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    align-items: center;
+    transition: background-color var(--transition-speed) ease;
+}
+
+.sidebar-header {
+    padding: 0 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+    border-left: 1px solid var(--border-color);
+}
+
+.sidebar-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--gold-color);
+}
+
+.logo-svg {
+    filter: drop-shadow(0 0 5px rgba(var(--gold-rgb), 0.3));
+}
+
+.close-sidebar-btn {
+    background: none;
+    border: none;
+    color: var(--text-primary);
+    cursor: pointer;
+    display: none; /* Desktop hidden */
+}
+
+.sidebar-nav {
+    flex: 1;
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0 16px;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    gap: 8px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    border-radius: var(--border-radius);
+    margin-bottom: 0;
+    transition: all 0.2s ease;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.nav-item:hover, .nav-item.active {
+    background-color: var(--bg-tertiary);
+    color: var(--gold-color);
+}
+
+.nav-icon {
+    width: 20px;
+    height: 20px;
+    stroke: currentColor;
+    stroke-width: 2;
+    fill: none;
+    transition: stroke 0.2s ease;
+}
+
+.nav-item:hover .nav-icon, .nav-item.active .nav-icon {
+    stroke: var(--gold-color);
+}
+
+.sidebar-footer {
+    display: none;
+}
+
+/* Main Area Layout */
+.app-main-panel {
+    flex: 1;
+    margin-right: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100vh - 70px);
+    padding-bottom: 24px; /* Default breathing room */
+    transition: padding-bottom 0.3s ease;
+}
+
+body.has-player .app-main-panel {
+    padding-bottom: 95px; /* Extra padding for sticky footer player when active */
+}
+
+/* Header Area Styles */
+.app-header {
+    height: 70px;
+    background-color: rgba(var(--bg-secondary-rgb, 26, 42, 32), 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
+    padding: 0 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 90;
+    transition: background-color var(--transition-speed);
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex: 1;
+    max-width: 500px;
+}
+
+.menu-toggle-btn {
+    background: none;
+    border: none;
+    color: var(--text-primary);
+    cursor: pointer;
+    display: none; /* Desktop hidden */
+}
+
+.header-search-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.search-icon {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    stroke: var(--text-secondary);
+    stroke-width: 2.5;
+    fill: none;
+    pointer-events: none;
+}
+
+.header-search-input {
+    width: 100%;
+    height: 42px;
+    padding: 0 45px 0 16px;
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.header-search-input:focus {
+    border-color: var(--gold-color);
+    box-shadow: 0 0 0 3px rgba(var(--gold-rgb), 0.15);
+}
+
+/* Search Suggestions dropdown */
+.search-suggestions {
+    position: absolute;
+    top: 48px;
+    right: 0;
+    width: 100%;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    box-shadow: 0 10px 25px var(--shadow-color);
+    max-height: 350px;
+    overflow-y: auto;
+    z-index: 120;
+}
+
+.suggestion-item {
+    padding: 12px 16px;
+    cursor: pointer;
+    border-bottom: 1px solid var(--border-color);
+    transition: background-color 0.2s;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.suggestion-item:last-child {
+    border-bottom: none;
+}
+
+.suggestion-item:hover {
+    background-color: var(--bg-tertiary);
+}
+
+.suggestion-title {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.suggestion-subtitle {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.suggestion-category {
+    font-size: 0.75rem;
+    background-color: rgba(var(--gold-rgb), 0.15);
+    color: var(--gold-color);
+    padding: 2px 8px;
+    border-radius: 10px;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.header-widget {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    border-left: 1px solid var(--border-color);
+    padding-left: 18px;
+}
+
+.clock-widget {
+    align-items: flex-end;
+    font-family: monospace;
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: var(--gold-color);
+}
+
+.header-date-label {
+    font-family: var(--font-ui);
+    font-weight: normal;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+.prayer-widget {
+    align-items: flex-start;
+}
+
+.prayer-countdown {
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.theme-toggle-btn {
+    background: none;
+    border: none;
+    color: var(--text-primary);
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+    transition: background-color 0.2s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.theme-toggle-btn:hover {
+    background-color: var(--bg-tertiary);
+}
+
+.theme-icon {
+    width: 22px;
+    height: 22px;
+    stroke: currentColor;
+    stroke-width: 2;
+    fill: none;
+}
+
+/* Page Contents Container */
+.page-content-wrapper {
+    padding: 24px;
+    flex: 1;
+}
+
+.page-section {
+    display: none; /* Hide by default */
+}
+
+.page-section.active {
+    display: block; /* Show active */
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+/* Base Components & Classes */
+.hidden {
+    display: none !important;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 20px;
+    font-family: var(--font-ui);
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: var(--border-radius);
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-gold {
+    background-color: var(--gold-color);
+    color: #1a2a36;
+}
+
+.btn-gold:hover {
+    background-color: var(--gold-hover);
+    box-shadow: 0 4px 15px rgba(var(--gold-rgb), 0.35);
+}
+
+.btn-secondary {
+    background-color: var(--bg-tertiary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+    background-color: var(--border-color);
+}
+
+.btn-icon {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border-radius: 50%;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-icon:hover {
+    background-color: var(--bg-tertiary);
+    color: var(--gold-color);
+    border-color: var(--gold-color);
+}
+
+.btn-full {
+    width: 100%;
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px 16px;
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    outline: none;
+    margin-top: 6px;
+}
+
+.form-control:focus {
+    border-color: var(--gold-color);
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.section-header-banner {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 24px;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+}
+
+.section-header-banner h2 {
+    color: var(--gold-color);
+    font-size: 1.8rem;
+    margin-bottom: 8px;
+}
+
+.section-header-banner p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+.section-header-banner::before {
+    content: '';
+    position: absolute;
+    left: -50px;
+    top: -50px;
+    width: 150px;
+    height: 150px;
+    border: 3px solid rgba(var(--gold-rgb), 0.05);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+/* ==========================================================================
+   PAGE 1: HOME PAGE DESIGN
+   ========================================================================== */
+
+.hero-container {
+    background: linear-gradient(135deg, var(--bg-secondary), var(--bg-tertiary));
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 30px;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-decoration {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 250px;
+    height: 250px;
+    opacity: 0.05;
+    background-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M50,5 L95,50 L50,95 L5,50 Z M50,25 L75,50 L50,75 L25,50 Z" fill="%23d4af37"/></svg>');
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+
+.hero-title {
+    font-size: 2.2rem;
+    color: var(--gold-color);
+    margin-bottom: 8px;
+}
+
+.hero-subtitle {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    margin-bottom: 24px;
+}
+
+.daily-ayah-card {
+    background-color: var(--card-bg);
+    border-right: 4px solid var(--gold-color);
+    border-radius: var(--border-radius);
+    padding: 24px;
+    box-shadow: 0 10px 30px var(--shadow-color);
+    margin-top: 16px;
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.daily-ayah-card .ayah-text {
+    font-size: 1.5rem;
+    line-height: 2.2rem;
+    text-align: center;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+}
+
+.daily-ayah-card .ayah-meta {
+    font-size: 0.85rem;
+    text-align: left;
+    color: var(--gold-color);
+}
+
+.card-loader {
+    width: 30px;
+    height: 30px;
+    border: 3px solid var(--border-color);
+    border-top: 3px solid var(--gold-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto;
+}
+
+.card-loader-large {
+    width: 60px;
+    height: 60px;
+    border: 5px solid var(--border-color);
+    border-top: 5px solid var(--gold-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 100px auto;
+}
+
+/* Stats Cards */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.stat-card {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--gold-color);
+}
+
+.stat-icon-wrapper {
+    background-color: rgba(var(--gold-rgb), 0.1);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.stat-details {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-value {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--gold-color);
+}
+
+.stat-title {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+/* Home Layout Section Grid */
+.home-layout-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 24px;
+}
+
+.home-widget-card {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 24px;
+}
+
+.widget-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.widget-title {
+    font-size: 1.2rem;
+    color: var(--text-primary);
+    border-bottom: 2px solid var(--gold-color);
+    padding-bottom: 6px;
+    display: inline-block;
+}
+
+.location-refresh-btn {
+    background: none;
+    border: none;
+    color: var(--gold-color);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+}
+
+.prayer-times-timeline {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.prayer-timeline-item {
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 16px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: all 0.2s;
+}
+
+.prayer-timeline-item.active-prayer {
+    border-color: var(--gold-color);
+    background-color: rgba(var(--gold-rgb), 0.08);
+    box-shadow: 0 4px 15px rgba(var(--gold-rgb), 0.1);
+}
+
+.prayer-timeline-item.active-prayer .p-name {
+    color: var(--gold-color);
+    font-weight: 700;
+}
+
+.p-name {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.p-time {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--text-primary);
+}
+
+.home-quick-actions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    text-align: center;
+}
+
+.quick-action-link {
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 18px 8px;
+    text-decoration: none;
+    color: var(--text-primary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.quick-action-link:hover {
+    transform: translateY(-3px);
+    border-color: var(--gold-color);
+}
+
+.action-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--bg-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+/* ==========================================================================
+   PAGE 2: QURAN BROWSER DESIGN
+   ========================================================================== */
+
+.quran-search-bar-container {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 16px;
+    margin-bottom: 24px;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.quran-search-input {
+    flex: 1;
+    min-width: 250px;
+    height: 45px;
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 0 16px;
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    outline: none;
+}
+
+.quran-search-input:focus {
+    border-color: var(--gold-color);
+}
+
+.filter-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.filter-btn {
+    padding: 8px 16px;
+    font-size: 0.85rem;
+}
+
+.filter-btn.active {
+    background-color: var(--gold-color);
+    color: var(--bg-primary);
+}
+
+.surahs-grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.surah-card {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+    min-height: max-content;
+}
+
+.surah-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.surah-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    border-top: 1px dashed rgba(var(--gold-rgb), 0.2);
+    padding-top: 14px;
+}
+
+.surah-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 4px;
+    height: 100%;
+    background-color: transparent;
+    transition: background-color 0.2s;
+}
+
+.surah-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px var(--shadow-color);
+    border-color: rgba(var(--gold-rgb), 0.3);
+}
+
+.surah-card:hover::before {
+    background-color: var(--gold-color);
+}
+
+.surah-number-badge {
+    width: 44px;
+    height: 44px;
+    background-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect x="18" y="18" width="64" height="64" fill="none" stroke="%23d4af37" stroke-width="3"/><rect x="18" y="18" width="64" height="64" fill="none" stroke="%23d4af37" stroke-width="3" transform="rotate(45 50 50)"/><circle cx="50" cy="50" r="34" fill="none" stroke="%23d4af37" stroke-width="2"/><circle cx="50" cy="50" r="28" fill="none" stroke="%23d4af37" stroke-width="1" stroke-dasharray="2,2"/></svg>');
+    background-size: contain;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: var(--gold-color);
+}
+
+.surah-type-meta {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+
+
+.surah-arabic-name {
+    font-family: var(--font-quran);
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: var(--gold-color);
+    line-height: 2.2;
+    padding-top: 10px;
+    padding-bottom: 5px;
+}
+
+.surah-verses-count {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   PAGE 3: QURAN READER PAGE DESIGN
+   ========================================================================== */
+
+.reader-navigation-bar {
+    position: relative;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 16px 24px;
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    min-height: 140px;
+}
+
+.reader-nav-right-group, .reader-nav-left-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 280px;
+    z-index: 2;
+}
+
+.surah-nav-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.reader-title-container {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 12px 30px;
+    background: linear-gradient(135deg, rgba(26, 42, 32, 0.95) 0%, rgba(16, 26, 19, 0.98) 100%);
+    border: 1px solid rgba(var(--gold-rgb), 0.4);
+    border-radius: 8px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.5), inset 0 0 15px rgba(var(--gold-rgb), 0.1);
+    width: max-content;
+    max-width: 90%;
+    min-width: 200px;
+}
+
+/* Inner double border for authentic Islamic framing */
+.reader-title-container::after {
+    content: '';
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    right: 6px;
+    bottom: 6px;
+    border: 1px double rgba(var(--gold-rgb), 0.45);
+    border-radius: 4px;
+    pointer-events: none;
+}
+
+/* Islamic arabesque/geometric corner accents */
+.reader-title-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%23d4af37" stroke-width="1.25"><path d="M3,21 L3,3 L21,3" /><path d="M3,8 L8,3" /><circle cx="6" cy="6" r="1" fill="%23d4af37" /></svg>'), /* Top-Left */
+        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%23d4af37" stroke-width="1.25"><path d="M21,21 L21,3 L3,3" /><path d="M21,8 L16,3" /><circle cx="18" cy="6" r="1" fill="%23d4af37" /></svg>'), /* Top-Right */
+        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%23d4af37" stroke-width="1.25"><path d="M3,3 L3,21 L21,21" /><path d="M3,16 L8,21" /><circle cx="6" cy="18" r="1" fill="%23d4af37" /></svg>'), /* Bottom-Left */
+        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%23d4af37" stroke-width="1.25"><path d="M21,3 L21,21 L3,21" /><path d="M21,16 L16,21" /><circle cx="18" cy="18" r="1" fill="%23d4af37" /></svg>'); /* Bottom-Right */
+    background-repeat: no-repeat;
+    background-position: top 8px left 8px, top 8px right 8px, bottom 8px left 8px, bottom 8px right 8px;
+    background-size: 20px 20px;
+    pointer-events: none;
+    opacity: 0.85;
+}
+
+@media (max-width: 900px) {
+    .reader-navigation-bar {
+        flex-direction: column;
+        justify-content: center;
+        gap: 20px;
+    }
+    .reader-title-container {
+        position: relative;
+        left: auto;
+        transform: none;
+        order: -1;
+    }
+    .reader-nav-right-group, .reader-nav-left-group {
+        width: 100%;
+        align-items: center;
+    }
+}
+
+#readerSurahTitle {
+    font-family: var(--font-quran);
+    font-size: 2.2rem;
+    color: var(--gold-color);
+    margin: 0;
+    line-height: 1.2;
+    padding: 4px 12px 14px 12px; /* Extra bottom padding balances out the Uthmanic font baseline shift */
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    text-align: center;
+}
+
+.reader-meta-container {
+    text-align: center;
+    margin-top: 5px;
+    margin-bottom: 25px;
+}
+
+#readerSurahMeta {
+    font-size: 1.1rem;
+    color: var(--text-primary);
+    font-weight: bold;
+    display: inline-block;
+    padding: 4px 12px;
+    background-color: var(--bg-secondary);
+    border-radius: 20px;
+    border: 1px solid var(--border-color);
+}
+
+.reader-options {
+    display: flex;
+    gap: 8px;
+}
+
+.reciter-dropdown {
+    width: 100%;
+    height: 48px;
+    padding: 0 12px 0 36px; /* Right padding for RTL text, Left padding for arrow */
+    background-color: var(--bg-primary);
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--gold-color);
+    font-family: var(--font-ui);
+    font-size: 0.95rem; /* Balanced size for better fit */
+    font-weight: bold;
+    cursor: pointer;
+    outline: none;
+    transition: all 0.2s ease;
+    appearance: none;
+    background-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 24 24" fill="none" stroke="%23d4af37" stroke-width="2" xmlns="http://www.w3.org/2000/svg"><polyline points="6 9 12 15 18 9"></polyline></svg>');
+    background-repeat: no-repeat;
+    background-position: left 12px center;
+    background-size: 18px;
+}
+
+.reciter-dropdown:focus, .reciter-dropdown:hover {
+    border-color: var(--gold-color);
+    box-shadow: 0 0 8px rgba(var(--gold-rgb), 0.15);
+}
+
+.reciter-dropdown option {
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+}
+
+.reader-search-box {
+    margin-bottom: 20px;
+}
+
+.reader-search-box input {
+    width: 100%;
+    height: 42px;
+    padding: 0 16px;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    outline: none;
+}
+
+.reader-search-box input:focus {
+    border-color: var(--gold-color);
+}
+
+/* Reading container view sizes */
+.surah-reading-container {
+    --q-font-size: 38px;
+    --q-line-height: 2.5;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 50px 40px;
+    max-width: 1050px;
+    width: 95%;
+    margin: 0 auto;
+    box-shadow: 0 4px 20px var(--shadow-color);
+}
+
+@media (max-width: 1024px) {
+    .surah-reading-container {
+        --q-font-size: 34px;
+        --q-line-height: 2.4;
+        padding: 30px 20px;
+        width: 98%;
+    }
+}
+
+@media (max-width: 768px) {
+    .surah-reading-container {
+        --q-font-size: 28px;
+        --q-line-height: 2.3;
+        padding: 20px 15px;
+        width: 100%;
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+    }
+}
+
+.basmalah-section {
+    text-align: center;
+    font-size: calc(var(--q-font-size) * 1.2);
+    margin-bottom: 30px;
+    color: var(--text-primary);
+    font-family: var(--font-quran);
+}
+
+/* FontSize controls modifiers */
+.surah-reading-container.size-sm { --font-scale: 0.85; }
+.surah-reading-container.size-md { --font-scale: 1; }
+.surah-reading-container.size-lg { --font-scale: 1.2; }
+.surah-reading-container.size-xl { --font-scale: 1.4; }
+
+/* List Layout (Ayah by Ayah) */
+.surah-reading-container.list-layout .ayah-row {
+    border-bottom: 1px solid var(--border-color);
+    padding: 20px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: background-color 0.2s;
+}
+
+.surah-reading-container.list-layout .ayah-row:last-child {
+    border-bottom: none;
+}
+
+.surah-reading-container.list-layout .ayah-row:hover,
+.surah-reading-container.list-layout .ayah-row.playing-ayah {
+    background-color: rgba(var(--gold-rgb), 0.04);
+}
+
+.surah-reading-container.list-layout .ayah-row.playing-ayah {
+    border-right: 3px solid var(--gold-color);
+    padding-right: 12px;
+}
+
+.ayah-text-container {
+    line-height: var(--q-line-height);
+    text-align: justify;
+    direction: rtl;
+}
+
+.ayah-content-text {
+    font-family: var(--font-quran);
+    font-size: calc(var(--q-font-size) * var(--font-scale, 1)) !important;
+    color: var(--text-primary);
+    word-spacing: 0.15em;
+    letter-spacing: 0;
+}
+
+.ayah-number-holder {
+    --ayah-size: calc(var(--q-font-size) * var(--font-scale, 1) * 0.92);
+    display: inline-flex;
+    width: var(--ayah-size);
+    height: var(--ayah-size);
+    margin-right: calc(var(--ayah-size) * 0.2);
+    margin-left: calc(var(--ayah-size) * 0.15);
+    background-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="32" fill="%23d4af37" fill-opacity="0.05" stroke="%23d4af37" stroke-width="1"/><circle cx="50" cy="50" r="36" fill="none" stroke="%23d4af37" stroke-width="2"/><path d="M 24 26 C 28 20, 38 10, 50 4 C 62 10, 72 20, 76 26 C 70 28, 62 30, 50 25 C 38 30, 30 28, 24 26 Z" fill="%23d4af37" fill-opacity="0.15" stroke="%23d4af37" stroke-width="2"/><circle cx="50" cy="15" r="3" fill="%23d4af37"/><path d="M 28 21 C 34 16, 42 13, 46 13" fill="none" stroke="%23d4af37" stroke-width="1"/><path d="M 72 21 C 66 16, 58 13, 54 13" fill="none" stroke="%23d4af37" stroke-width="1"/><path d="M 24 74 C 28 80, 38 90, 50 96 C 62 90, 72 80, 76 74 C 70 72, 62 70, 50 75 C 38 70, 30 72, 24 74 Z" fill="%23d4af37" fill-opacity="0.15" stroke="%23d4af37" stroke-width="2"/><circle cx="50" cy="85" r="3" fill="%23d4af37"/><path d="M 28 79 C 34 84, 42 87, 46 87" fill="none" stroke="%23d4af37" stroke-width="1"/><path d="M 72 79 C 66 84, 58 87, 54 87" fill="none" stroke="%23d4af37" stroke-width="1"/></svg>');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    align-items: center;
+    justify-content: center;
+    font-size: calc(var(--ayah-size) * 0.44);
+    font-weight: 700;
+    color: var(--gold-color);
+    font-family: var(--font-ui), sans-serif;
+    vertical-align: middle;
+    line-height: 1;
+    padding-top: calc(var(--ayah-size) * 0.02);
+}
+
+.ayah-number-holder.two-digits {
+    font-size: calc(var(--ayah-size) * 0.36);
+    padding-top: calc(var(--ayah-size) * 0.03);
+}
+
+.ayah-number-holder.three-digits {
+    font-size: calc(var(--ayah-size) * 0.28);
+    padding-top: calc(var(--ayah-size) * 0.04);
+}
+
+.ayah-row-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.ayah-action-btn {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    padding: 6px 12px;
+    border-radius: 4px;
+    transition: all 0.2s;
+}
+
+.ayah-action-btn:hover {
+    color: var(--gold-color);
+    background-color: var(--bg-primary);
+}
+
+.ayah-action-icon {
+    width: 14px;
+    height: 14px;
+    stroke: currentColor;
+    stroke-width: 2;
+    fill: none;
+}
+
+/* Tafsir Al-Muyassar Box styles */
+.tafsir-container {
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 16px;
+    margin-top: 10px;
+    font-size: 0.95rem;
+    line-height: 1.6rem;
+    color: var(--text-secondary);
+    display: none;
+    border-right: 3px solid var(--gold-color);
+    animation: fadeIn 0.3s ease;
+}
+
+.tafsir-container.active {
+    display: block;
+}
+
+.tafsir-header-lbl {
+    font-weight: bold;
+    color: var(--gold-color);
+    margin-bottom: 6px;
+    font-size: 0.85rem;
+}
+
+.btn-tafsir {
+    color: var(--gold-color);
+}
+
+/* Highlight matching search results */
+.highlight-search {
+    background-color: rgba(var(--gold-rgb), 0.3);
+    color: #000;
+    border-radius: 2px;
+    padding: 2px 4px;
+}
+
+/* Page Layout (Continuous text) */
+.surah-reading-container.page-layout {
+    text-align: justify;
+    text-align-last: center;
+    line-height: var(--q-line-height);
+    direction: rtl;
+}
+
+.surah-reading-container.page-layout .ayah-row {
+    display: inline;
+}
+
+.surah-reading-container.page-layout .ayah-text-container {
+    display: inline;
+}
+
+.surah-reading-container.page-layout .ayah-content-text {
+    margin: 0 6px; /* Space between words and next verses */
+    display: inline;
+}
+
+.surah-reading-container.page-layout .ayah-number-holder {
+    margin: 0 calc(var(--ayah-size) * 0.2);
+    vertical-align: middle;
+    width: var(--ayah-size);
+    height: var(--ayah-size);
+}
+
+.surah-reading-container.page-layout .ayah-row-actions {
+    display: none; /* Actions are hidden in continuous layout */
+}
+
+/* ==========================================================================
+   PAGE 4: RECITATIONS PAGE DESIGN
+   ========================================================================== */
+
+.recitations-container {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 24px;
+}
+
+.reciters-sidebar {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 20px;
+    height: fit-content;
+}
+
+.panel-sub-title {
+    font-size: 1.1rem;
+    color: var(--gold-color);
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.reciters-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.reciter-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    background-color: var(--bg-primary);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.reciter-card:hover, .reciter-card.active-reciter {
+    border-color: var(--gold-color);
+    background-color: var(--bg-tertiary);
+}
+
+.reciter-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: rgba(var(--gold-rgb), 0.15);
+    color: var(--gold-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    border: 1px solid var(--gold-color);
+}
+
+.reciter-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.reciter-name {
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.reciter-style {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+.audio-surahs-main {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.audio-search-wrapper input {
+    width: 100%;
+    height: 45px;
+    padding: 0 16px;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    outline: none;
+}
+
+.audio-search-wrapper input:focus {
+    border-color: var(--gold-color);
+}
+
+.audio-surahs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.audio-surah-card {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    min-height: max-content;
+}
+
+.audio-surah-card:hover {
+    border-color: var(--gold-color);
+    background-color: var(--bg-tertiary);
+}
+
+.audio-surah-title {
+    font-family: var(--font-quran);
+    font-size: 1.6rem;
+    color: var(--text-primary);
+    line-height: 2.2;
+    padding-top: 10px;
+    display: inline-block;
+}
+
+.audio-surah-sub {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    margin-top: 4px;
+}
+
+.play-action-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: rgba(var(--gold-rgb), 0.15);
+    color: var(--gold-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.audio-surah-card:hover .play-action-icon {
+    background-color: var(--gold-color);
+    color: #000;
+}
+
+/* ==========================================================================
+   PAGE 5: PRAYER TIMES DESIGN
+   ========================================================================== */
+
+.prayer-times-main-card {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 24px;
+}
+
+.prayer-settings-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 20px;
+    margin-bottom: 24px;
+}
+
+.location-info {
+    font-size: 1rem;
+}
+
+.loc-text {
+    color: var(--text-secondary);
+}
+
+.location-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.city-search-box {
+    display: flex;
+    gap: 6px;
+}
+
+.city-search-box input {
+    height: 38px;
+    padding: 0 12px;
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    outline: none;
+    font-size: 0.85rem;
+}
+
+.city-search-box input:focus {
+    border-color: var(--gold-color);
+}
+
+.current-prayer-status-display {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+.current-prayer-circle {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    border: 6px solid var(--border-color);
+    border-top-color: var(--gold-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 30px var(--shadow-color);
+    animation: pulseGlow 3s infinite alternate;
+}
+
+#currentPrayerLabelDisplay {
+    font-size: 1rem;
+    color: var(--gold-color);
+    font-weight: 700;
+}
+
+#currentPrayerTimeDisplay {
+    font-size: 2.2rem;
+    margin: 6px 0;
+}
+
+#remainingTimeCountdown {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.date-details-panel {
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 280px;
+}
+
+.date-detail-item {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    border-bottom: 1px dashed var(--border-color);
+    padding-bottom: 8px;
+}
+
+.date-detail-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.date-detail-item .label {
+    color: var(--text-secondary);
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+.prayer-timings-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: right;
+}
+
+.prayer-timings-table th, .prayer-timings-table td {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.prayer-timings-table th {
+    background-color: var(--bg-primary);
+    color: var(--gold-color);
+    font-weight: 700;
+}
+
+.prayer-timings-table tr.active-row td {
+    background-color: rgba(var(--gold-rgb), 0.05);
+    color: var(--gold-color);
+    font-weight: bold;
+}
+
+.btn-notification-toggle {
+    background: none;
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 0.8rem;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-notification-toggle:hover {
+    border-color: var(--gold-color);
+    color: var(--gold-color);
+}
+
+/* ==========================================================================
+   PAGE 6: QIBLA COMPASS DESIGN
+   ========================================================================== */
+
+.qibla-compass-card {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.qibla-info-banner {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 30px;
+    width: 100%;
+    justify-content: center;
+}
+
+.qibla-stat {
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 12px 20px;
+    text-align: center;
+    flex: 1;
+}
+
+.q-label {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    display: block;
+    margin-bottom: 4px;
+}
+
+.compass-wrapper {
+    position: relative;
+    width: 280px;
+    height: 280px;
+    margin-bottom: 30px;
+}
+
+.compass {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 6px solid var(--border-color);
+    background-color: var(--bg-primary);
+    box-shadow: 0 10px 30px var(--shadow-color);
+    transition: transform 0.5s ease-out;
+}
+
+.compass-dial {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    padding: 10px;
+}
+
+.direction {
+    position: absolute;
+    font-weight: 900;
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+}
+
+.direction.north { top: 10px; left: 50%; transform: translateX(-50%); color: var(--gold-color); }
+.direction.east { right: 10px; top: 50%; transform: translateY(-50%); }
+.direction.south { bottom: 10px; left: 50%; transform: translateX(-50%); }
+.direction.west { left: 10px; top: 50%; transform: translateY(-50%); }
+
+.kaaba-pointer-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    transform: rotate(0deg);
+    transition: transform 0.5s ease-out;
+}
+
+.kaaba-icon {
+    position: absolute;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 2.2rem;
+    z-index: 10;
+}
+
+.pointer-arrow {
+    position: absolute;
+    top: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 80px;
+    background: linear-gradient(to bottom, var(--gold-color), transparent);
+}
+
+.compass-center-dot {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background-color: var(--gold-color);
+    border: 3px solid var(--bg-primary);
+    box-shadow: 0 0 10px rgba(var(--gold-rgb), 0.5);
+}
+
+.compass-instructions {
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+.compass-instructions p {
+    margin-bottom: 16px;
+    line-height: 1.4rem;
+}
+
+/* ==========================================================================
+   PAGE 7: ADHKAR PAGE DESIGN
+   ========================================================================== */
+
+.adhkar-tabs, .duas-categories-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+}
+
+.adhkar-tab, .dua-tab {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    padding: 10px 18px;
+    font-family: var(--font-ui);
+    font-size: 0.9rem;
+    font-weight: 500;
+    border-radius: 20px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+}
+
+.adhkar-tab.active, .dua-tab.active {
+    background-color: rgba(var(--gold-rgb), 0.15);
+    color: var(--gold-color);
+    border-color: var(--gold-color);
+}
+
+.adhkar-cards-container, .duas-cards-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.adhkar-card {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.adhkar-card:hover {
+    border-color: rgba(var(--gold-rgb), 0.3);
+}
+
+.adhkar-card-text {
+    font-family: var(--font-quran);
+    font-size: 1.6rem;
+    line-height: 2.6rem;
+    text-align: center;
+    color: var(--text-primary);
+}
+
+.adhkar-card-virtue {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    background-color: var(--bg-primary);
+    padding: 12px;
+    border-radius: 8px;
+    border-right: 3px solid var(--border-color);
+}
+
+.adhkar-card-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.adhkar-counter-badge {
+    background-color: var(--bg-primary);
+    border: 2px solid var(--border-color);
+    border-radius: 20px;
+    padding: 6px 20px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--gold-color);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+}
+
+.adhkar-card.completed-dhikr {
+    border-color: var(--accent-color);
+    background-color: rgba(var(--accent-rgb), 0.03);
+    opacity: 0.8;
+}
+
+.adhkar-card.completed-dhikr .adhkar-counter-badge {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+    color: #fff;
+}
+
+.dhikr-click-ripple {
+    animation: clickRipple 0.3s ease-out;
+}
+
+/* ==========================================================================
+   PAGE 8: DUAS PAGE DESIGN
+   ========================================================================== */
+
+.dua-card {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    position: relative;
+    overflow: hidden;
+}
+
+.dua-card::before {
+    content: '۞';
+    position: absolute;
+    left: 20px;
+    top: 15px;
+    color: rgba(var(--gold-rgb), 0.15);
+    font-size: 2rem;
+}
+
+.dua-text {
+    font-family: var(--font-quran);
+    font-size: 1.6rem;
+    line-height: 2.6rem;
+    text-align: center;
+    color: var(--text-primary);
+    padding: 10px 0;
+}
+
+.dua-source {
+    font-size: 0.8rem;
+    color: var(--gold-color);
+    text-align: left;
+}
+
+/* ==========================================================================
+   PAGE 9: IBTEHALAT PAGE DESIGN
+   ========================================================================== */
+
+.ibtehalat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.ibtehal-card {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: all 0.2s;
+}
+
+.ibtehal-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--gold-color);
+    box-shadow: 0 6px 20px var(--shadow-color);
+}
+
+.ibtehal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.ibtehal-badge {
+    background-color: rgba(var(--gold-rgb), 0.12);
+    color: var(--gold-color);
+    font-size: 0.75rem;
+    padding: 3px 10px;
+    border-radius: 12px;
+}
+
+.ibtehal-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-top: 8px;
+}
+
+.ibtehal-chanter {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.ibtehal-footer-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border-color);
+    padding-top: 12px;
+    margin-top: 8px;
+}
+
+.ibtehal-play-btn {
+    background-color: var(--gold-color);
+    color: #000;
+    border: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.ibtehal-play-btn:hover {
+    transform: scale(1.1);
+    background-color: var(--gold-hover);
+}
+
+/* ==========================================================================
+   PAGE 10: TASBIH (MISBAHA) DESIGN
+   ========================================================================== */
+
+.tasbih-card {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.tasbih-settings {
+    width: 100%;
+    margin-bottom: 24px;
+}
+
+.tasbih-settings label {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.tasbih-options-toggles {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 14px;
+}
+
+.checkbox-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+.tasbih-counter-area {
+    margin: 20px 0;
+}
+
+.tasbih-ring {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    position: relative;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+}
+
+.tasbih-svg-progress {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.progress-bg {
+    fill: none;
+    stroke: var(--bg-primary);
+    stroke-width: 6;
+}
+
+.progress-bar {
+    fill: none;
+    stroke: var(--gold-color);
+    stroke-width: 6;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.1s ease;
+}
+
+.tasbih-numbers {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 5;
+}
+
+.tasbih-target {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.tasbih-count {
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: var(--gold-color);
+    margin: 4px 0;
+}
+
+.tasbih-hint {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+.tasbih-footer-stats {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border-color);
+    padding-top: 20px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.t-stat {
+    font-size: 0.9rem;
+}
+
+.stat-lbl {
+    color: var(--text-secondary);
+}
+
+.t-stat-actions {
+    display: flex;
+    gap: 8px;
+}
+
+/* ==========================================================================
+   PAGE 11: KHATMA PAGE DESIGN
+   ========================================================================== */
+
+.khatma-dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.khatma-form-card, .khatma-progress-card {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 12px 0;
+}
+
+.radio-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.khatma-bar-wrapper {
+    background-color: var(--bg-primary);
+    height: 24px;
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+    margin: 16px 0;
+    border: 1px solid var(--border-color);
+}
+
+.khatma-bar-fill {
+    height: 100%;
+    background-color: var(--gold-color);
+    transition: width 0.4s ease;
+}
+
+.khatma-percent-label {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.khatma-details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.kh-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.85rem;
+    background-color: var(--bg-primary);
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.kh-detail span {
+    color: var(--text-secondary);
+}
+
+.kh-detail strong {
+    color: var(--gold-color);
+}
+
+.khatma-list-container {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 24px;
+}
+
+.khatma-grid-items {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+    gap: 10px;
+    margin-top: 16px;
+    max-height: 400px;
+    overflow-y: auto;
+    padding: 10px;
+    background-color: var(--bg-primary);
+    border-radius: 8px;
+}
+
+.khatma-item-check {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 8px 4px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    text-align: center;
+    cursor: pointer;
+    font-family: monospace;
+    transition: all 0.2s;
+    user-select: none;
+}
+
+.khatma-item-check:hover {
+    border-color: var(--gold-color);
+}
+
+.khatma-item-check.read-checked {
+    background-color: var(--gold-color);
+    border-color: var(--gold-color);
+    color: #000;
+    font-weight: 700;
+}
+
+/* ==========================================================================
+   PAGE 12: ABOUT & CONTACT PAGE
+   ========================================================================== */
+
+.about-grid-layout {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 24px;
+}
+
+.about-card-info, .about-card-contact {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 24px;
+}
+
+.about-card-info p {
+    line-height: 1.7rem;
+    margin-bottom: 16px;
+    color: var(--text-secondary);
+}
+
+.about-card-info h3 {
+    margin: 20px 0 10px 0;
+    color: var(--text-primary);
+}
+
+.about-card-info ul {
+    margin-right: 20px;
+    margin-bottom: 20px;
+    color: var(--text-secondary);
+}
+
+.about-card-info li {
+    margin-bottom: 8px;
+    line-height: 1.5rem;
+}
+
+.gold-divider {
+    border: 0;
+    height: 1px;
+    background: linear-gradient(to left, transparent, var(--gold-color), transparent);
+    margin: 24px 0;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+/* ==========================================================================
+   PERSISTENT STICKY AUDIO PLAYER BAR
+   ========================================================================== */
+
+.app-audio-player-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 85px;
+    background-color: var(--bg-primary);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-top: 1px solid var(--border-color);
+    box-shadow: 0 -5px 25px rgba(0,0,0,0.3);
+    z-index: 200;
+    padding: 0 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: transform var(--transition-speed), background-color var(--transition-speed);
+}
+
+/* Animation on show */
+.app-audio-player-bar.slide-up {
+    animation: slideUp 0.3s ease-out forwards;
+}
+
+.player-left-info {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 30%;
+    min-width: 320px;
+}
+
+/* Equalizer waves */
+.sound-wave-indicator {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 24px;
+    width: 24px;
+}
+
+.sound-wave-indicator .bar {
+    width: 3px;
+    background-color: var(--gold-color);
+    border-radius: 2px;
+    animation: dance 1s ease-in-out infinite alternate;
+    height: 4px;
+}
+
+.sound-wave-indicator.paused .bar {
+    animation-play-state: paused !important;
+}
+
+.bar-1 { animation-delay: 0.1s; }
+.bar-2 { animation-delay: 0.4s; }
+.bar-3 { animation-delay: 0.2s; }
+.bar-4 { animation-delay: 0.6s; }
+
+.player-track-meta {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.player-track-name {
+    font-weight: 700;
+    font-size: 0.95rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.player-track-reciter {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.player-center-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    width: 50%;
+}
+
+.control-buttons {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.player-btn {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.2s;
+}
+
+.player-btn:hover {
+    color: var(--gold-color);
+}
+
+.play-pause-btn {
+    width: 44px;
+    height: 44px;
+    background-color: var(--gold-color);
+    color: #000;
+    box-shadow: 0 4px 10px rgba(var(--gold-rgb), 0.25);
+}
+
+.play-pause-btn:hover {
+    background-color: var(--gold-hover);
+    color: #000;
+    transform: scale(1.05);
+}
+
+.player-progress-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    max-width: 500px;
+}
+
+.time-label {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    font-family: monospace;
+}
+
+.player-timeline {
+    flex: 1;
+    height: 6px;
+    background-color: var(--bg-primary);
+    border-radius: 3px;
+    position: relative;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.player-progress-fill {
+    height: 100%;
+    background-color: var(--gold-color);
+    border-radius: 3px;
+    position: absolute;
+    top: 0;
+    right: 0;
+    transition: width 0.1s linear;
+}
+
+.player-right-volume {
+    display: flex;
+    align-items: center;
+    gap: 24px; /* Space between sleep timer and close button */
+    width: 25%;
+    justify-content: flex-end;
+    min-width: 150px;
+}
+
+.volume-slider-wrapper {
+    width: 120px; /* Increased from 80px for better accessibility */
+    display: flex;
+    align-items: center;
+}
+
+.player-volume-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--bg-primary); /* Fallback */
+    outline: none;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.player-volume-slider::-webkit-slider-runnable-track {
+    background: transparent;
+    height: 6px;
+}
+
+.player-volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--gold-color);
+    cursor: pointer;
+    margin-top: -4px; /* Centers 14px thumb over 6px track */
+    box-shadow: 0 0 8px rgba(var(--gold-rgb), 0.5);
+    border: 2px solid var(--bg-secondary);
+    transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.player-volume-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+    background-color: var(--gold-hover);
+}
+
+.player-volume-slider::-moz-range-track {
+    background: transparent;
+    height: 6px;
+}
+
+.player-volume-slider::-moz-range-thumb {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--gold-color);
+    cursor: pointer;
+    border: 2px solid var(--bg-secondary);
+    box-shadow: 0 0 8px rgba(var(--gold-rgb), 0.5);
+    transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.player-volume-slider::-moz-range-thumb:hover {
+    transform: scale(1.2);
+    background-color: var(--gold-hover);
+}
+
+.close-player-btn {
+    margin-right: 10px;
+    color: var(--gold-color);
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.close-player-btn:hover {
+    color: var(--gold-hover);
+    transform: scale(1.15);
+}
+
+/* ==========================================================================
+   TOAST NOTIFICATIONS SYSTEM
+   ========================================================================== */
+
+.toast-container {
+    position: fixed;
+    bottom: 100px;
+    right: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 1000;
+}
+
+.toast {
+    background-color: var(--bg-secondary);
+    border-right: 4px solid var(--gold-color);
+    border-left: 1px solid var(--border-color);
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 14px 20px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    min-width: 220px;
+    max-width: 350px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    animation: slideInRight 0.3s ease-out forwards;
+}
+
+.toast.toast-success {
+    border-right-color: var(--accent-color);
+}
+
+.toast-close {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+/* ==========================================================================
+   ANIMATIONS DEFINITIONS
+   ========================================================================== */
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(-360deg); }
+}
+
+@keyframes pulseGlow {
+    0% { box-shadow: 0 0 10px rgba(var(--gold-rgb), 0.1); }
+    100% { box-shadow: 0 0 25px rgba(var(--gold-rgb), 0.25); }
+}
+
+@keyframes dance {
+    0% { height: 4px; }
+    100% { height: 24px; }
+}
+
+@keyframes clickRipple {
+    0% { transform: scale(1); }
+    50% { transform: scale(0.97); background-color: rgba(var(--gold-rgb), 0.08); }
+    100% { transform: scale(1); }
+}
+
+@keyframes slideInRight {
+    from { transform: translateX(120%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+}
+
+/* ==========================================================================
+   MEDIA QUERIES (RESPONSIVENESS)
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+    .app-main-panel {
+        margin-right: 0; /* No offset since sidebar is hidden */
+    }
+    
+    .app-sidebar {
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 280px;
+        height: 100vh;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        transform: translateX(100%); /* Hide sidebar offscreen */
+        box-shadow: -10px 0 30px rgba(0,0,0,0.5);
+        border-bottom: none;
+        border-left: 1px solid var(--border-color);
+        transition: transform var(--transition-speed) ease;
+    }
+    
+    .app-sidebar.sidebar-open {
+        transform: translateX(0); /* Slide in */
+    }
+    
+    .sidebar-header {
+        border-left: none;
+        border-bottom: 1px solid var(--border-color);
+        height: 70px;
+        flex-shrink: 0;
+    }
+    
+    .sidebar-nav {
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        overflow-y: auto;
+        overflow-x: hidden;
+        padding: 20px 16px;
+        gap: 12px;
+    }
+    
+    .nav-item {
+        width: 100%;
+        padding: 12px 16px;
+    }
+
+    .close-sidebar-btn {
+        display: none !important; /* Hide close 'X' button as requested */
+    }
+    
+    .menu-toggle-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .sidebar-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0,0,0,0.6);
+        z-index: 95;
+    }
+    
+    .sidebar-overlay.active {
+        display: block;
+    }
+    
+    .recitations-container {
+        grid-template-columns: 1fr; /* Stack columns */
+    }
+    
+    .reciters-sidebar {
+        max-height: 250px;
+        overflow-y: auto;
+    }
+    
+    .about-grid-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .app-header {
+        padding: 0 16px;
+    }
+    
+    .header-widget {
+        display: none; /* Hide date/clock/countdown widgets in header */
+    }
+    
+    .page-content-wrapper {
+        padding: 16px;
+    }
+    
+    .hero-title {
+        font-size: 1.6rem;
+    }
+    
+    .daily-ayah-card .ayah-text {
+        font-size: 1.2rem;
+        line-height: 1.8rem;
+    }
+    
+    .prayer-times-timeline {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .home-layout-grid {
+        grid-template-columns: 1fr; /* Stack dashboard elements */
+    }
+    
+    .current-prayer-status-display {
+        flex-direction: column;
+    }
+    
+    .location-actions {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .city-search-box {
+        width: 100%;
+    }
+    
+    .city-search-box input {
+        flex: 1;
+    }
+    
+    .app-audio-player-bar {
+        height: 110px;
+        flex-wrap: wrap;
+        padding: 10px 16px;
+        justify-content: center;
+        gap: 8px;
+    }
+    
+    .player-left-info {
+        width: 100%;
+        order: 1;
+        justify-content: center;
+    }
+    
+    .player-center-controls {
+        width: 70%;
+        order: 2;
+    }
+    
+    .player-right-volume {
+        width: 25%;
+        order: 3;
+        min-width: unset;
+    }
+    
+    .volume-slider-wrapper {
+        display: none; /* Hide slider on mobile */
+    }
+    
+    .surah-reading-container {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .prayer-times-timeline {
+        grid-template-columns: 1fr;
+    }
+    
+    .home-quick-actions {
+        grid-template-columns: 1fr;
+    }
+    
+    .adhkar-tabs, .duas-categories-tabs {
+        padding-bottom: 4px;
+    }
+    
+    .adhkar-tab, .dua-tab {
+        padding: 8px 14px;
+        font-size: 0.8rem;
+    }
+    
+    .adhkar-card-text, .dua-text {
+        font-size: 1.3rem;
+        line-height: 2.2rem;
+    }
+    
+    .player-center-controls {
+        width: 100%;
+        order: 2;
+    }
+    
+    .player-right-volume {
+        display: none; /* Hide volume entirely on small devices */
+    }
+}
+
+/* ==========================================================================
+   FLOATING BUTTONS (Top Left/Right)
+   ========================================================================== */
+
+.floating-theme-btn {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    z-index: 1000;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 10px var(--shadow-color);
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.floating-menu-btn {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    z-index: 1000;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 10px var(--shadow-color);
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    display: none; /* Desktop hidden */
+    justify-content: center;
+    align-items: center;
+}
+
+@media (max-width: 1024px) {
+    .floating-menu-btn {
+        display: flex;
+    }
+}
+
+/* Custom Added Styles for Sheikh Names & Audio Playback */
+
+/* 1. Styled Reciter Card (centered and neat) */
+.reciter-card {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    text-align: center !important;
+    padding: 16px 12px !important;
+    min-height: 54px !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: var(--border-radius) !important;
+    background-color: var(--bg-primary) !important;
+    cursor: pointer !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.reciter-card:hover, .reciter-card.active-reciter {
+    border-color: var(--gold-color) !important;
+    background-color: var(--bg-tertiary) !important;
+    box-shadow: 0 4px 15px rgba(var(--gold-rgb), 0.15) !important;
+    transform: translateY(-1px) !important;
+}
+
+.reciter-info {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+}
+
+.reciter-name {
+    font-size: 1.05rem !important;
+    font-weight: 700 !important;
+    color: var(--text-primary) !important;
+    transition: color 0.2s !important;
+}
+
+.reciter-card:hover .reciter-name, .reciter-card.active-reciter .reciter-name {
+    color: var(--gold-color) !important;
+}
+
+/* Hide unused avatar icon element in case it remains */
+.reciter-avatar {
+    display: none !important;
+}
+
+/* 2. Hide Next and Previous buttons cleanly */
+#playerPrevBtn, #playerNextBtn {
+    display: none !important;
+}
+
+/* 3. Active Playing Surah Card (just a golden border as requested) */
+.audio-surah-card.active-playing-surah {
+    border: 2px solid var(--gold-color) !important;
+}
+
+.audio-surah-card.active-playing-surah .audio-surah-title {
+    color: var(--gold-color) !important;
+}
+
+/* ==========================================================================
+   MOBILE-FIRST PWA & ANDROID STYLING REFINEMENTS
+   ========================================================================== */
+
+/* 1. Splash Screen Styling */
+.app-splash-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100vw;
+    height: 100vh;
+    background: radial-gradient(circle at center, #1a2a20 0%, #141f17 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    opacity: 1;
+    transition: opacity 0.5s ease-out;
+}
+
+.splash-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 20px;
+    max-width: 90%;
+}
+
+.splash-logo {
+    margin-bottom: 10px;
+    animation: splashPulse 2s ease-in-out infinite alternate;
+}
+
+.splash-logo-svg {
+    filter: drop-shadow(0 0 15px rgba(var(--gold-rgb), 0.5));
+}
+
+.splash-title {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--gold-color);
+    margin: 0;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+.splash-subtitle {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+.splash-loader {
+    width: 180px;
+    height: 4px;
+    background-color: rgba(255,255,255,0.05);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-top: 15px;
+}
+
+.loader-line {
+    width: 0%;
+    height: 100%;
+    background-color: var(--gold-color);
+    border-radius: 2px;
+    animation: splashLoad 1.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.splash-fade-out {
+    opacity: 0;
+    pointer-events: none;
+}
+
+@keyframes splashPulse {
+    0% { transform: scale(0.95); opacity: 0.9; }
+    100% { transform: scale(1.05); opacity: 1; }
+}
+
+@keyframes splashLoad {
+    0% { width: 0%; }
+    50% { width: 40%; }
+    80% { width: 85%; }
+    100% { width: 100%; }
+}
+
+
+/* 2. Bottom Navigation Bar for Mobile */
+.bottom-nav-bar {
+    display: none; /* Hidden on desktop */
+}
+
+@media (max-width: 768px) {
+    .bottom-nav-bar {
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 64px;
+        background-color: rgba(26, 42, 32, 0.95);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-top: 1px solid var(--border-color);
+        z-index: 400;
+        justify-content: space-around;
+        align-items: center;
+        box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.2);
+        padding-bottom: env(safe-area-inset-bottom); /* iOS support */
+    }
+    
+    .bottom-nav-bar .nav-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        color: var(--text-secondary);
+        font-size: 0.75rem;
+        font-weight: 500;
+        padding: 8px 0;
+        flex: 1;
+        text-align: center;
+        background: none;
+        border-radius: 0;
+        border: none;
+        height: 100%;
+        cursor: pointer;
+        transition: color 0.2s;
+    }
+    
+    .bottom-nav-bar .nav-item .nav-icon {
+        width: 22px;
+        height: 22px;
+        transition: stroke 0.2s, transform 0.2s;
+    }
+    
+    .bottom-nav-bar .nav-item.active {
+        color: var(--gold-color) !important;
+        background: none !important;
+    }
+    
+    .bottom-nav-bar .nav-item.active .nav-icon {
+        stroke: var(--gold-color) !important;
+        transform: translateY(-2px);
+    }
+    
+    /* 3. Hide Sidebar completely on Mobile */
+    .app-sidebar, .sidebar-overlay {
+        display: none !important;
+    }
+    
+    .floating-menu-btn {
+        display: none !important;
+    }
+    
+    .app-main-panel {
+        margin-right: 0 !important;
+        padding-bottom: 74px !important; /* Bottom nav (64px) + breathing room */
+        transition: padding-bottom 0.3s ease;
+    }
+    
+    body.has-player .app-main-panel {
+        padding-bottom: 140px !important; /* Bottom nav (64px) + Mini Player (64px) + breathing room */
+    }
+    
+    /* 4. Touch friendliness adjustments */
+    .btn, button, .nav-item, .reciter-card, .adhkar-tab, .dua-tab, .quick-action-link {
+        min-height: 48px; /* Larger tap targets */
+    }
+    
+    /* 5. Arabic Fonts and Rendering on Mobile */
+    body {
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+    
+    .Amiri, .Amiri-Quran, .ayah-text, .ayah-content-text {
+        line-height: 2.2 !important;
+    }
+    
+    /* 6. Section Header Banners Optimization */
+    .section-header-banner {
+        padding: 16px !important;
+        margin-bottom: 16px !important;
+    }
+    
+    .section-header-banner h2 {
+        font-size: 1.4rem !important;
+    }
+    
+    .section-header-banner p {
+        font-size: 0.85rem !important;
+    }
+}
+
+
+/* 7. Responsive Audio Player tweaks for mobile expandability */
+@media (max-width: 768px) {
+    .app-audio-player-bar {
+        position: fixed !important;
+        bottom: 64px !important; /* Exactly above Bottom Navigation */
+        left: 0 !important;
+        right: 0 !important;
+        height: 64px !important;
+        background-color: rgba(26, 42, 32, 0.95) !important;
+        backdrop-filter: blur(16px) !important;
+        -webkit-backdrop-filter: blur(16px) !important;
+        border-top: 1px solid var(--border-color) !important;
+        display: flex !important;
+        flex-direction: row !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        padding: 0 16px !important;
+        z-index: 350 !important;
+        box-shadow: 0 -4px 10px rgba(0,0,0,0.15) !important;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    }
+    
+    .app-audio-player-bar.hidden {
+        display: none !important;
+    }
+    
+    /* Thin progress bar line at the top */
+    .app-audio-player-bar .player-progress-wrapper {
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        padding: 0 !important;
+        max-width: none !important;
+        margin: 0 !important;
+        width: 100% !important;
+    }
+    .app-audio-player-bar .player-timeline {
+        height: 3px !important;
+        border-radius: 0 !important;
+        background-color: rgba(255, 255, 255, 0.1) !important;
+        margin: 0 !important;
+        width: 100% !important;
+    }
+    .app-audio-player-bar .player-progress-fill {
+        border-radius: 0 !important;
+    }
+    .app-audio-player-bar .time-label {
+        display: none !important; /* Hide time text in mini player */
+    }
+
+    .app-audio-player-bar .player-left-info {
+        width: calc(100% - 110px) !important;
+        cursor: pointer !important;
+        display: flex !important;
+        align-items: center !important;
+        gap: 12px !important;
+    }
+    
+    .app-audio-player-bar .player-track-meta {
+        width: 100% !important;
+    }
+    
+    .app-audio-player-bar .player-center-controls {
+        width: auto !important;
+        flex-direction: row !important;
+        gap: 0 !important;
+    }
+    .app-audio-player-bar .control-buttons {
+        gap: 0 !important;
+    }
+    /* Hide prev/next in mini player */
+    .app-audio-player-bar #playerPrevBtn, 
+    .app-audio-player-bar #playerNextBtn {
+        display: none !important;
+    }
+    
+    .app-audio-player-bar .player-right-volume {
+        display: flex !important;
+        width: auto !important;
+        min-width: 0 !important;
+        padding: 0 !important;
+        gap: 0 !important;
+    }
+    .app-audio-player-bar .volume-slider-wrapper {
+        display: none !important;
+    }
+    .app-audio-player-bar .mute-btn {
+        display: none !important; /* Hide mute on mobile mini */
+    }
+    
+    .app-audio-player-bar .play-pause-btn {
+        width: 38px !important;
+        height: 38px !important;
+        box-shadow: none !important;
+    }
+    
+    /* --- EXPANDED FULL-SCREEN STATE --- */
+    .app-audio-player-bar.expanded {
+        bottom: 0 !important;
+        height: 100vh !important;
+        flex-direction: column !important;
+        justify-content: space-around !important;
+        padding: 48px 24px 32px 24px !important;
+        z-index: 500 !important;
+        background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-primary) 100%) !important;
+    }
+    
+    .app-audio-player-bar.expanded .minimize-player-btn {
+        display: flex !important;
+        position: absolute !important;
+        top: 20px !important;
+        right: 20px !important;
+        background: none !important;
+        border: none !important;
+        color: var(--text-secondary) !important;
+        width: 44px !important;
+        height: 44px !important;
+        cursor: pointer !important;
+        align-items: center !important;
+        justify-content: center !important;
+        border-radius: 50% !important;
+        background-color: var(--bg-secondary) !important;
+        border: 1px solid var(--border-color) !important;
+    }
+    
+    .app-audio-player-bar.expanded .player-left-info {
+        width: 100% !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 24px !important;
+        margin-top: 20px !important;
+    }
+    
+    /* Circular rotating artwork in expanded mode */
+    .app-audio-player-bar.expanded .sound-wave-indicator {
+        width: 180px !important;
+        height: 180px !important;
+        border-radius: 50% !important;
+        background: radial-gradient(circle, rgba(var(--gold-rgb), 0.15) 0%, rgba(0,0,0,0.2) 100%) !important;
+        border: 2px dashed rgba(var(--gold-rgb), 0.3) !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        animation: spin 15s linear infinite !important;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4) !important;
+    }
+    
+    .app-audio-player-bar.expanded .sound-wave-indicator.paused {
+        animation-play-state: paused !important;
+    }
+    
+    /* Artwork inner design icon */
+    .app-audio-player-bar.expanded .sound-wave-indicator::after {
+        content: '📖';
+        font-size: 3.5rem;
+    }
+    
+    /* Hide the individual small moving equalizer bars inside artwork */
+    .app-audio-player-bar.expanded .sound-wave-indicator .bar {
+        display: none !important;
+    }
+    
+    .app-audio-player-bar.expanded .player-track-meta {
+        align-items: center !important;
+        text-align: center !important;
+    }
+    
+    .app-audio-player-bar.expanded .player-track-name {
+        font-size: 1.6rem !important;
+        white-space: normal !important;
+        color: var(--gold-color) !important;
+        margin-bottom: 8px !important;
+    }
+    
+    .app-audio-player-bar.expanded .player-track-reciter {
+        font-size: 1.1rem !important;
+        color: var(--text-primary) !important;
+    }
+    
+    .app-audio-player-bar.expanded .player-center-controls {
+        width: 100% !important;
+        flex-direction: column !important;
+        gap: 24px !important;
+    }
+    
+    .app-audio-player-bar.expanded .control-buttons {
+        gap: 32px !important;
+    }
+    
+    /* Show large play/pause button in expanded view */
+    .app-audio-player-bar.expanded .play-pause-btn {
+        width: 72px !important;
+        height: 72px !important;
+    }
+    
+    /* Show prev/next in expanded view */
+    .app-audio-player-bar.expanded #playerPrevBtn, 
+    .app-audio-player-bar.expanded #playerNextBtn {
+        display: flex !important;
+        width: 48px !important;
+        height: 48px !important;
+        color: var(--text-primary) !important;
+    }
+    
+    /* Show seek time and large slider in expanded view */
+    .app-audio-player-bar.expanded .player-progress-wrapper {
+        position: relative !important;
+        display: flex !important;
+        flex-direction: row !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        gap: 12px !important;
+        width: 100% !important;
+    }
+    .app-audio-player-bar.expanded .player-timeline {
+        height: 6px !important;
+        border-radius: 3px !important;
+        background-color: var(--bg-tertiary) !important;
+        flex: 1 !important;
+    }
+    .app-audio-player-bar.expanded .time-label {
+        display: inline-block !important;
+    }
+    
+    .app-audio-player-bar.expanded .player-right-volume {
+        width: 100% !important;
+        justify-content: center !important;
+        margin-top: 10px !important;
+        display: flex !important;
+    }
+    
+    .app-audio-player-bar.expanded .close-player-btn {
+        margin: 0 !important;
+        width: 48px !important;
+        height: 48px !important;
+        background-color: rgba(239, 68, 68, 0.1) !important;
+        border-radius: 50% !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+}
+
+/* Sleep Timer Premium Styles */
+.sleep-timer-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.sleep-timer-menu {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translate(-50%, 0);
+    margin-bottom: 15px;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 8px 0;
+    min-width: 170px;
+    box-shadow: 0 -10px 25px var(--shadow-color);
+    z-index: 600;
+    animation: sleepMenuFadeIn 0.2s ease-in-out forwards;
+}
+
+@keyframes sleepMenuFadeIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, 8px);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+.sleep-timer-menu.hidden {
+    display: none !important;
+}
+
+.sleep-timer-title {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    padding: 6px 16px;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 4px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.sleep-menu-item {
+    display: block;
+    width: 100%;
+    padding: 10px 16px;
+    background: none;
+    border: none;
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    font-size: 0.85rem;
+    text-align: right;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.sleep-menu-item:hover, .sleep-menu-item.active {
+    background-color: var(--bg-tertiary);
+    color: var(--gold-color);
+}
+
+.sleep-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background-color: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.sleep-btn:hover {
+    color: var(--gold-color);
+    border-color: var(--gold-color);
+    background-color: var(--bg-secondary);
+}
+
+.sleep-btn-text {
+    font-family: var(--font-ui);
+}
+
+.sleep-timer-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background-color: var(--gold-color);
+    color: #1a2a20;
+    font-size: 0.65rem;
+    font-weight: bold;
+    border-radius: 10px;
+    padding: 1px 5px;
+    min-width: 16px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    pointer-events: none;
+}
+
+@media (max-width: 768px) {
+    .sleep-btn-text {
+        display: none;
+    }
+    .sleep-btn {
+        padding: 8px;
+        border-radius: 50%;
+    }
+    .app-audio-player-bar.expanded .volume-slider-wrapper {
+        display: flex !important;
+        width: 80% !important;
+        max-width: 250px !important;
+        margin: 10px 0 !important;
+    }
+    .app-audio-player-bar.expanded .mute-btn {
+        display: flex !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .app-audio-player-bar:not(.expanded) .sleep-timer-wrapper {
+        display: none !important;
+    }
+}
+
+/* ==========================================================================
+   COMPREHENSIVE QURAN SEARCH & TAB STYLING
+   ========================================================================== */
+
+.quran-tabs-container {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 12px;
+}
+
+.quran-tab-btn {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 8px 16px;
+    position: relative;
+    transition: color 0.2s ease, transform 0.2s ease;
+    font-family: var(--font-ui);
+}
+
+.quran-tab-btn:hover {
+    color: var(--gold-color);
+    transform: translateY(-1px);
+}
+
+.quran-tab-btn.active {
+    color: var(--gold-color);
+    font-weight: 700;
+}
+
+.quran-tab-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: -13px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: var(--gold-color);
+    border-radius: 3px 3px 0 0;
+    box-shadow: 0 -2px 10px rgba(var(--gold-rgb), 0.4);
+}
+
+.quran-tab-content.hidden {
+    display: none !important;
+}
+
+/* Search suggestions dropdown (Full Quran search) */
+.quran-search-bar-container .search-suggestions {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 100%;
+    width: 100%;
+    max-width: 600px;
+    z-index: 101;
+    max-height: 280px;
+    overflow-y: auto;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 0 0 var(--border-radius) var(--border-radius);
+    box-shadow: 0 10px 30px var(--shadow-color);
+    margin-top: 2px;
+}
+
+.quran-search-bar-container .suggestion-item {
+    padding: 12px 16px;
+    border-bottom: 1px dashed rgba(var(--gold-rgb), 0.1);
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: right;
+}
+
+.quran-search-bar-container .suggestion-item:last-child {
+    border-bottom: none;
+}
+
+.quran-search-bar-container .suggestion-item:hover {
+    background-color: rgba(var(--gold-rgb), 0.08);
+}
+
+.quran-search-bar-container .suggestion-text {
+    font-family: var(--font-quran);
+    font-size: 1.15rem;
+    color: var(--text-primary);
+    direction: rtl;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 70%;
+}
+
+.quran-search-bar-container .suggestion-meta {
+    font-size: 0.8rem;
+    color: var(--gold-color);
+    font-weight: bold;
+    font-family: var(--font-ui);
+}
+
+/* Search results items */
+.search-results-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.search-result-card {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 20px;
+    transition: all 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 10px var(--shadow-color);
+}
+
+.search-result-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 4px;
+    height: 100%;
+    background-color: transparent;
+    transition: background-color 0.2s;
+}
+
+.search-result-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px var(--shadow-color);
+    border-color: rgba(var(--gold-rgb), 0.3);
+}
+
+.search-result-card:hover::before {
+    background-color: var(--gold-color);
+}
+
+.search-result-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px dashed rgba(var(--gold-rgb), 0.15);
+    padding-bottom: 10px;
+}
+
+.search-result-title {
+    color: var(--gold-color);
+    font-weight: 700;
+    font-size: 1.1rem;
+    font-family: var(--font-ui);
+}
+
+.search-result-badge {
+    background-color: rgba(var(--gold-rgb), 0.1);
+    color: var(--gold-color);
+    font-size: 0.8rem;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-weight: bold;
+    font-family: var(--font-ui);
+}
+
+.search-result-text {
+    font-family: var(--font-quran);
+    font-size: 1.45rem;
+    line-height: 2.3rem;
+    color: var(--text-primary);
+    text-align: justify;
+    direction: rtl;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.search-result-text .highlight {
+    background-color: rgba(var(--gold-rgb), 0.25);
+    border-bottom: 2px solid var(--gold-color);
+    color: var(--text-primary);
+    padding: 0 2px;
+    border-radius: 2px;
+    font-weight: bold;
+}
+
+.search-result-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 4px;
+    border-top: 1px dashed rgba(var(--gold-rgb), 0.05);
+    padding-top: 10px;
+}
+
+.search-result-more-btn {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-ui);
+    transition: color 0.2s ease;
+}
+
+.search-result-more-btn:hover {
+    color: var(--gold-color);
+}
+
+.go-to-ayah-btn {
+    background-color: transparent;
+    border: 1.5px solid var(--gold-color);
+    color: var(--gold-color);
+    padding: 6px 18px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-ui);
+}
+
+.go-to-ayah-btn:hover {
+    background-color: var(--gold-color);
+    color: var(--bg-primary);
+    box-shadow: 0 4px 12px rgba(var(--gold-rgb), 0.2);
+}
+
+.no-results-message {
+    text-align: center;
+    padding: 50px 20px;
+    color: var(--text-secondary);
+    font-size: 1.15rem;
+    font-family: var(--font-ui);
+    background-color: var(--bg-secondary);
+    border: 1px dashed var(--border-color);
+    border-radius: var(--border-radius);
+    margin-top: 20px;
+}
+
+/* Highlighted Ayah in Reader */
+.ayah-row.highlighted-ayah {
+    background-color: rgba(var(--gold-rgb), 0.15) !important;
+    border-right: 4px solid var(--gold-color) !important;
+    padding-right: 12px !important;
+    transition: background-color 0.3s ease, border-color 0.3s ease, padding-right 0.3s ease;
+    animation: flashHighlight 1s ease-in-out infinite alternate;
+}
+
+@keyframes flashHighlight {
+    0% { background-color: rgba(var(--gold-rgb), 0.1); }
+    100% { background-color: rgba(var(--gold-rgb), 0.25); }
+}
+
+    .search-result-card {
+        padding: 16px;
+        gap: 10px;
+    }
+    .search-result-text {
+        font-size: 1.3rem;
+        line-height: 2.1rem;
+    }
+    .quran-tab-btn {
+        font-size: 0.95rem;
+        padding: 6px 12px;
+    }
+}
+
+/* ==========================================================================
+   APPLE MUSIC STYLE FULLSCREEN PLAYER OVERLAY
+   ========================================================================== */
+
+@property --amp-c1 {
+    syntax: '<color>';
+    inherits: false;
+    initial-value: rgba(212, 175, 55, 0.25);
+}
+@property --amp-c2 {
+    syntax: '<color>';
+    inherits: false;
+    initial-value: rgba(249, 246, 237, 0.7);
+}
+@property --amp-c3 {
+    syntax: '<color>';
+    inherits: false;
+    initial-value: rgba(230, 200, 120, 0.25);
+}
+@property --amp-c4 {
+    syntax: '<color>';
+    inherits: false;
+    initial-value: rgba(255, 255, 255, 0.9);
+}
+@property --amp-bg {
+    syntax: '<color>';
+    inherits: false;
+    initial-value: #ffffff;
+}
+
+.amp-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 99999;
+    --amp-c1: rgba(212, 175, 55, 0.25);
+    --amp-c2: rgba(249, 246, 237, 0.7);
+    --amp-c3: rgba(230, 200, 120, 0.25);
+    --amp-c4: rgba(255, 255, 255, 0.9);
+    --amp-bg: #ffffff;
+    background: linear-gradient(135deg, var(--amp-bg) 0%, #f7f3e8 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease, --amp-bg 1.5s ease;
+    direction: rtl; /* Force RTL for uniform layout */
+}
+
+/* Fluid Apple Music Liquid Blur Background */
+.amp-overlay::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: 
+        radial-gradient(circle at 25% 25%, var(--amp-c1) 0%, transparent 45%),
+        radial-gradient(circle at 75% 30%, var(--amp-c2) 0%, transparent 45%),
+        radial-gradient(circle at 35% 75%, var(--amp-c3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 75%, var(--amp-c4) 0%, transparent 45%);
+    filter: blur(60px);
+    opacity: 0.95;
+    z-index: 1;
+    animation: ampAmbientLight 22s infinite alternate ease-in-out;
+    transition: --amp-c1 1.5s ease, --amp-c2 1.5s ease, --amp-c3 1.5s ease, --amp-c4 1.5s ease;
+}
+
+@keyframes ampAmbientLight {
+    0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+    50% { transform: translate(3%, 4%) rotate(45deg) scale(1.08); }
+    100% { transform: translate(-2%, -3%) rotate(90deg) scale(1); }
+}
+
+/* Theme updates to override custom properties (White & Gold bases with soft tints) */
+.amp-overlay.amp-theme-quran {
+    --amp-bg: #ffffff;
+    --amp-c1: rgba(34, 139, 94, 0.18); /* Soft Emerald */
+    --amp-c2: rgba(212, 175, 55, 0.3);  /* Gold */
+    --amp-c3: rgba(249, 246, 237, 0.85); /* Cream */
+    --amp-c4: rgba(212, 175, 55, 0.15); /* Soft Gold */
+}
+
+.amp-overlay.amp-theme-ayah {
+    --amp-bg: #ffffff;
+    --amp-c1: rgba(34, 139, 94, 0.18); /* Soft Emerald */
+    --amp-c2: rgba(212, 175, 55, 0.3);  /* Gold */
+    --amp-c3: rgba(249, 246, 237, 0.85); /* Cream */
+    --amp-c4: rgba(212, 175, 55, 0.15); /* Soft Gold */
+}
+
+.amp-overlay.amp-theme-ibtehal {
+    --amp-bg: #ffffff;
+    --amp-c1: rgba(142, 68, 173, 0.15); /* Soft Lavender */
+    --amp-c2: rgba(212, 175, 55, 0.3);  /* Gold */
+    --amp-c3: rgba(249, 246, 237, 0.85); /* Cream */
+    --amp-c4: rgba(230, 92, 120, 0.15);  /* Rose */
+}
+
+.amp-overlay.amp-theme-adhkar {
+    --amp-bg: #ffffff;
+    --amp-c1: rgba(24, 115, 125, 0.15); /* Soft Teal */
+    --amp-c2: rgba(212, 175, 55, 0.3);  /* Gold */
+    --amp-c3: rgba(249, 246, 237, 0.85); /* Cream */
+    --amp-c4: rgba(245, 170, 60, 0.15);  /* Amber */
+}
+
+.amp-overlay.hidden {
+    transform: translateY(100%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Close Button (Top-Left) */
+.amp-close-btn {
+    position: absolute;
+    top: 24px;
+    left: 24px;
+    background: rgba(0, 0, 0, 0.04);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    color: #2c1e0a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(10px);
+}
+
+.amp-close-btn:hover {
+    background: rgba(212, 175, 55, 0.12);
+    transform: translateY(2px) scale(0.96);
+    color: #d4af37;
+    border-color: rgba(212, 175, 55, 0.25);
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.15);
+}
+
+.amp-content {
+    position: relative;
+    width: 90%;
+    max-width: 440px;
+    display: flex;
+    flex-direction: column;
+    z-index: 2;
+    padding: 20px;
+}
+
+/* Cover Art Center Area */
+.amp-cover-art {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 32px;
+    background: linear-gradient(145deg, #ffffff, #f5efe1);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    padding: 12px;
+    box-shadow: 0 20px 45px rgba(212, 175, 55, 0.15), inset 0 0 20px rgba(255,255,255,0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 35px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.4s ease;
+}
+
+.amp-cover-art::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent);
+    pointer-events: none;
+}
+
+.amp-art-inner {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    background-color: #fcfaf5;
+    border: 1px double rgba(212, 175, 55, 0.2);
+}
+
+.amp-art-inner svg {
+    width: 80%;
+    height: 80%;
+    filter: drop-shadow(0 4px 8px rgba(212, 175, 55, 0.25));
+}
+
+/* Track Metadata Styling */
+.amp-metadata {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    width: 100%;
+}
+
+.amp-meta-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    text-align: right;
+    width: 100%;
+}
+
+.amp-track-name {
+    font-family: var(--font-quran), var(--font-ui);
+    font-size: 1.7rem;
+    color: #2c1e0a;
+    font-weight: 700;
+    margin: 0;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.amp-artist-name {
+    font-family: var(--font-ui);
+    font-size: 1.05rem;
+    color: #c49a3c;
+    margin: 0;
+    opacity: 0.95;
+    font-weight: 600;
+}
+
+.amp-action-btn {
+    background: rgba(0, 0, 0, 0.04);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    color: #2c1e0a;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.amp-action-btn:hover {
+    background: rgba(212, 175, 55, 0.15);
+    color: #d4af37;
+    transform: scale(1.05);
+}
+
+/* Timeline/Progress Bar */
+.amp-timeline-container {
+    width: 100%;
+    margin-bottom: 30px;
+}
+
+.amp-timeline-wrapper {
+    width: 100%;
+    height: 6px;
+    background: rgba(43, 31, 13, 0.08);
+    border-radius: 3px;
+    cursor: pointer;
+    position: relative;
+    margin-bottom: 10px;
+    overflow: visible; /* Allow thumb overflow */
+}
+
+.amp-timeline-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #d4af37, #aa7c11);
+    border-radius: 3px;
+    width: 0%;
+    transition: width 0.1s linear;
+    position: relative;
+}
+
+/* Apple Music Timeline Drag Handle (Thumb) */
+.amp-timeline-fill::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: -6px; /* Align to the left (end of filled line in RTL) */
+    transform: translateY(-50%) scale(1);
+    width: 12px;
+    height: 12px;
+    background: #d4af37;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+    opacity: 0;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.amp-timeline-container:hover .amp-timeline-fill::after {
+    opacity: 1;
+}
+
+.amp-timeline-container:hover .amp-timeline-fill::after:hover {
+    transform: translateY(-50%) scale(1.2);
+}
+
+.amp-time-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: #5c4b37;
+    font-weight: 500;
+}
+
+/* Audio Control Buttons */
+.amp-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+    width: 100%;
+    padding: 0 10px;
+}
+
+.amp-ctrl-btn {
+    background: none;
+    border: none;
+    color: #2c1e0a;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease, opacity 0.2s ease, color 0.2s ease;
+}
+
+.amp-ctrl-btn:hover {
+    transform: scale(1.08);
+    color: #d4af37;
+}
+
+.amp-ctrl-btn.secondary-btn {
+    color: rgba(44, 30, 10, 0.45);
+}
+
+.amp-ctrl-btn.secondary-btn:hover {
+    color: #d4af37;
+}
+
+/* Active state for repeat / shuffle button */
+.amp-ctrl-btn.secondary-btn.active {
+    color: #d4af37 !important;
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 5px rgba(212, 175, 55, 0.4));
+}
+
+.amp-ctrl-btn.play-pause-btn {
+    background: rgba(212, 175, 55, 0.1);
+    border: 2px solid #d4af37;
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    color: #d4af37;
+    box-shadow: 0 8px 24px rgba(212, 175, 55, 0.1);
+}
+
+.amp-ctrl-btn.play-pause-btn:hover {
+    background: rgba(212, 175, 55, 0.18);
+    box-shadow: 0 10px 30px rgba(212, 175, 55, 0.22);
+    transform: scale(1.04);
+}
+
+/* Volume controls */
+.amp-volume-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    color: rgba(44, 30, 10, 0.6);
+    padding: 0 5px;
+}
+
+.amp-vol-slider-wrapper {
+    flex: 1;
+    display: flex;
+    align-items: center;
+}
+
+.amp-volume-slider {
+    width: 100%;
+    height: 5px;
+    background: rgba(44, 30, 10, 0.1);
+    border-radius: 3px;
+    outline: none;
+    appearance: none;
+    cursor: pointer;
+}
+
+.amp-volume-slider::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 5px;
+    cursor: pointer;
+    border-radius: 3px;
+}
+
+.amp-volume-slider::-webkit-slider-thumb {
+    height: 14px;
+    width: 14px;
+    border-radius: 50%;
+    background: #d4af37;
+    border: 2px solid #ffffff;
+    cursor: pointer;
+    appearance: none;
+    margin-top: -4.5px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    transition: transform 0.2s ease;
+}
+
+.amp-volume-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+}
+
+/* Responsive adjustment */
+@media (max-width: 480px) {
+    .amp-close-btn {
+        top: 16px;
+        left: 16px;
+        width: 44px;
+        height: 44px;
+    }
+    .amp-cover-art {
+        margin-bottom: 25px;
+    }
+    .amp-track-name {
+        font-size: 1.45rem;
+    }
+    .amp-controls {
+        margin-bottom: 25px;
+    }
+}
+
+/* Bottom Bar Expand Button Hover effect */
+.expand-player-btn {
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.expand-player-btn:hover {
+    transform: scale(1.15) translateY(-2px);
+    color: var(--gold-color) !important;
+}
+
+/* Sleep Timer Overrides inside Apple Music Fullscreen Overlay */
+.amp-overlay .sleep-timer-wrapper {
+    margin-top: 25px;
+    align-self: center;
+    display: inline-block;
+    position: relative;
+    z-index: 50;
+}
+
+.amp-overlay .sleep-btn {
+    background-color: rgba(44, 30, 10, 0.04);
+    border: 1px solid rgba(44, 30, 10, 0.08);
+    color: #2c1e0a;
+    padding: 8px 20px;
+    font-size: 0.9rem;
+    border-radius: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    transition: all 0.3s ease;
+}
+
+.amp-overlay .sleep-btn:hover {
+    background-color: rgba(212, 175, 55, 0.12);
+    border-color: rgba(212, 175, 55, 0.3);
+    color: #d4af37;
+    box-shadow: 0 4px 12px rgba(212, 175, 55, 0.12);
+}
+
+.amp-overlay .sleep-timer-menu {
+    bottom: 120%; /* Show above button */
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    box-shadow: 0 8px 32px rgba(212, 175, 55, 0.15);
+    border-radius: 16px;
+    padding: 6px 0;
+}
+
+.amp-overlay .sleep-timer-title {
+    color: #5c4b37;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+}
+
+.amp-overlay .sleep-menu-item {
+    color: #2c1e0a;
+    transition: all 0.2s ease;
+}
+
+.amp-overlay .sleep-menu-item:hover, 
+.amp-overlay .sleep-menu-item.active {
+    background-color: rgba(212, 175, 55, 0.08);
+    color: #d4af37;
+}
+
+.amp-overlay .sleep-timer-badge {
+    background-color: #d4af37;
+    color: #ffffff;
+    font-weight: bold;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+}
+
+/* Minimalist Bottom Player Bar Overrides */
+#globalAudioPlayerBar .control-buttons,
+#globalAudioPlayerBar #playerMuteBtn,
+#globalAudioPlayerBar .volume-slider-wrapper,
+#globalAudioPlayerBar .sound-wave-indicator,
+#globalAudioPlayerBar #minimizePlayerBtn {
+    display: none !important;
+}
+
+#globalAudioPlayerBar {
+    height: 75px !important;
+    background: rgba(20, 31, 23, 0.85) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    border-top: 1px solid rgba(212, 175, 55, 0.18) !important;
+    box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.4) !important;
+    padding: 0 32px !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    direction: rtl !important;
+    transition: transform var(--transition-speed), background-color var(--transition-speed) !important;
+}
+
+body.light-theme #globalAudioPlayerBar {
+    background: rgba(255, 255, 255, 0.85) !important;
+    border-top: 1px solid rgba(184, 134, 11, 0.2) !important;
+    box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.08) !important;
+}
+
+#globalAudioPlayerBar .player-left-info {
+    min-width: 160px !important;
+    max-width: 300px !important;
+    width: auto !important;
+    flex: unset !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 0 !important;
+    padding: 0 !important;
+    cursor: pointer !important;
+}
+
+#globalAudioPlayerBar .player-track-meta {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 3px !important;
+    text-align: right !important;
+    width: 100% !important;
+}
+
+#globalAudioPlayerBar .player-track-name {
+    font-size: 0.98rem !important;
+    font-weight: 700 !important;
+    color: #ffffff !important;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.3) !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    font-family: var(--font-ui) !important;
+}
+
+body.light-theme #globalAudioPlayerBar .player-track-name {
+    color: #1a1a1a !important;
+    text-shadow: none !important;
+}
+
+#globalAudioPlayerBar .player-track-reciter {
+    font-size: 0.78rem !important;
+    color: var(--gold-color) !important;
+    opacity: 0.95 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+}
+
+body.light-theme #globalAudioPlayerBar .player-track-reciter {
+    color: #b8860b !important;
+}
+
+#globalAudioPlayerBar .player-center-controls {
+    flex: 1 !important;
+    width: auto !important;
+    max-width: 650px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 40px !important;
+}
+
+#globalAudioPlayerBar .player-progress-wrapper {
+    display: flex !important;
+    align-items: center !important;
+    gap: 14px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+#globalAudioPlayerBar .time-label {
+    font-size: 0.8rem !important;
+    color: var(--text-secondary) !important;
+    font-family: 'Tajawal', monospace !important;
+    font-weight: 500 !important;
+    min-width: 45px !important;
+    text-align: center !important;
+}
+
+body.light-theme #globalAudioPlayerBar .time-label {
+    color: #555555 !important;
+}
+
+#globalAudioPlayerBar .player-timeline {
+    flex: 1 !important;
+    height: 5px !important;
+    background-color: rgba(255, 255, 255, 0.12) !important;
+    border-radius: 4px !important;
+    position: relative !important;
+    cursor: pointer !important;
+    overflow: visible !important;
+    transition: height 0.2s ease !important;
+}
+
+body.light-theme #globalAudioPlayerBar .player-timeline {
+    background-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+#globalAudioPlayerBar .player-timeline:hover {
+    height: 7px !important;
+}
+
+#globalAudioPlayerBar .player-progress-fill {
+    height: 100% !important;
+    background: linear-gradient(90deg, var(--gold-color), #ffe8a1) !important;
+    border-radius: 4px !important;
+    box-shadow: 0 0 8px rgba(212, 175, 55, 0.4) !important;
+}
+
+body.light-theme #globalAudioPlayerBar .player-progress-fill {
+    background: linear-gradient(90deg, #b8860b, #e6c280) !important;
+    box-shadow: 0 0 6px rgba(184, 134, 11, 0.3) !important;
+}
+
+#globalAudioPlayerBar .player-right-volume {
+    width: auto !important;
+    flex: unset !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 16px !important;
+    justify-content: flex-end !important;
+    padding: 0 !important;
+}
+
+#globalAudioPlayerBar .expand-player-btn,
+#globalAudioPlayerBar .close-player-btn {
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 50% !important;
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    color: var(--text-primary) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transition: all 0.2s ease !important;
+    cursor: pointer !important;
+}
+
+body.light-theme #globalAudioPlayerBar .expand-player-btn,
+body.light-theme #globalAudioPlayerBar .close-player-btn {
+    background: rgba(0, 0, 0, 0.03) !important;
+    border: 1px solid rgba(0, 0, 0, 0.06) !important;
+    color: #1a1a1a !important;
+}
+
+#globalAudioPlayerBar .expand-player-btn:hover {
+    background: rgba(212, 175, 55, 0.15) !important;
+    color: var(--gold-color) !important;
+    border-color: rgba(212, 175, 55, 0.25) !important;
+    transform: scale(1.08) translateY(-2px) !important;
+}
+
+#globalAudioPlayerBar .close-player-btn:hover {
+    background: rgba(239, 68, 68, 0.15) !important;
+    color: #ef4444 !important;
+    border-color: rgba(239, 68, 68, 0.25) !important;
+    transform: scale(1.08) !important;
+}
+
+/* Responsive Overrides (Mobile Player Bar) */
+@media (max-width: 768px) {
+    #globalAudioPlayerBar {
+        bottom: 56px !important;
+        height: 62px !important;
+        padding: 0 16px !important;
+        background: rgba(20, 31, 23, 0.94) !important;
+    }
+    
+    body.light-theme #globalAudioPlayerBar {
+        background: rgba(255, 255, 255, 0.94) !important;
+    }
+
+    #globalAudioPlayerBar .player-left-info {
+        width: 42% !important;
+        min-width: unset !important;
+        max-width: 170px !important;
+    }
+
+    #globalAudioPlayerBar .player-track-name {
+        font-size: 0.88rem !important;
+    }
+
+    #globalAudioPlayerBar .player-track-reciter {
+        font-size: 0.68rem !important;
+    }
+
+    #globalAudioPlayerBar .player-center-controls {
+        flex: 1 !important;
+        padding: 0 8px !important;
+        justify-content: center !important;
+    }
+
+    #globalAudioPlayerBar .player-progress-wrapper {
+        gap: 6px !important;
+    }
+
+    #globalAudioPlayerBar .time-label {
+        font-size: 0.65rem !important;
+        min-width: 32px !important;
+        display: inline-block !important;
+    }
+
+    #globalAudioPlayerBar .player-timeline {
+        height: 3px !important;
+    }
+
+    #globalAudioPlayerBar .player-right-volume {
+        gap: 8px !important;
+        min-width: unset !important;
+    }
+
+    #globalAudioPlayerBar .expand-player-btn,
+    #globalAudioPlayerBar .close-player-btn {
+        width: 30px !important;
+        height: 30px !important;
+    }
+
+    #globalAudioPlayerBar .expand-player-btn svg {
+        width: 16px !important;
+        height: 16px !important;
+    }
+    
+    #globalAudioPlayerBar .close-player-btn svg {
+        width: 14px !important;
+        height: 14px !important;
+    }
+}

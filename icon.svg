@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="512" height="512">
+    <!-- Dark Background -->
+    <rect width="24" height="24" fill="#111827"/>
+    <!-- Moon -->
+    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke="#d4af37" stroke-width="1.5" fill="none"></path>
+    <!-- Star / Minaret shape -->
+    <polygon points="12 4 13 6 15 6 13.5 7.5 14 9.5 12 8.5 10 9.5 10.5 7.5 9 6 11 6" fill="#d4af37" stroke="none"></polygon>
+</svg>
